@@ -1916,3 +1916,32 @@ body::before {
     transform: translate(1px, 1px);
   }
 }
+
+
+/* =========================================================
+   위젯 제목줄 × 버튼도 눌리게 (누르면 쏙 들어감 · 기능은 없음)
+   - 제목줄 블록들보다 아래 (맨 아래)에 두세요
+   ========================================================= */
+/* 제목줄 자체는 클릭을 안 받고, × 버튼과 「더보기」만 받게 →
+   × 를 누를 때만 눌린 모양이 됩니다 */
+.widget h4,
+.login-box h3 {
+  pointer-events: none;
+}
+.widget h4 .more,
+.widget h4::after,
+.login-box h3::after {
+  pointer-events: auto;
+}
+.widget h4::after,
+.login-box h3::after {
+  cursor: var(--cur-pointer, pointer);
+}
+
+/* 누르는 동안 = 쏙 들어간 버튼 + × 가 1px 아래·오른쪽으로 */
+.widget h4:active::after,
+.login-box h3:active::after {
+  box-shadow: var(--u-bevel-dn) !important;
+  line-height: 14px !important;
+  text-indent: 2px;
+}
