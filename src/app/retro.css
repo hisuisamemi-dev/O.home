@@ -1805,3 +1805,114 @@ body::before {
     repeating-linear-gradient(to bottom, rgba(13, 42, 138, 0.18) 0 1px, transparent 1px 100px) !important;
   border-radius: 0 !important;
 }
+
+
+/* =========================================================
+   메뉴 줄 아래 주소 표시줄 (인터넷 익스플로러 느낌) — PC 전용
+   - layout.tsx에 <AddressBar />를 넣은 뒤 맨 아래에 붙이세요
+   ========================================================= */
+.addr-bar {
+  display: none;
+}
+
+@media (min-width: 621px) {
+  .addr-bar {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 59;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 6px 0 10px;
+    box-sizing: border-box;
+    font-size: 13px;
+    color: var(--tb-ink);
+    background: var(--tb-win);
+    /* 창 테두리와 이어지게 */
+    border-left: 2px solid #fff;
+    border-right: 2px solid #0a0a0a;
+    box-shadow:
+      inset -1px 0 0 var(--tb-edge),
+      5px 0 0 rgba(0, 0, 0, 0.28);
+  }
+
+  /* 「주소(D)」 — 첫 글자 밑줄은 윈도우 단축키 표시 흉내 */
+  .addr-bar .ab-label {
+    flex-shrink: 0;
+    font-family: var(--r-font, inherit);
+  }
+
+  /* 오목한 흰 주소 칸 */
+  .addr-bar .ab-field {
+    flex: 1;
+    min-width: 0;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 2px 0 5px;
+    background: #fff;
+    box-shadow: var(--u-field);
+  }
+  .addr-bar .ab-icon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath d='M2 1h7l3 3v9H2z' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M9 1v3h3' fill='none' stroke='%23000'/%3E%3Ccircle cx='7' cy='8.5' r='3' fill='%233a78e8'/%3E%3Cpath d='M4.5 8.5h5M7 6v5' stroke='%239fd0ff'/%3E%3C/svg%3E") center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+  .addr-bar input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: 12px var(--r-font, monospace);
+    color: var(--tb-ink);
+  }
+  .addr-bar input::selection {
+    color: #fff;
+    background: var(--tb-navy);
+  }
+  /* 오른쪽 ▼ 버튼 (장식) */
+  .addr-bar .ab-drop {
+    flex-shrink: 0;
+    width: 16px;
+    height: 18px;
+    background: var(--tb-win) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z' fill='%23000'/%3E%3C/svg%3E") center / 7px 4px no-repeat;
+    box-shadow: var(--u-bevel-up);
+    image-rendering: pixelated;
+  }
+
+  /* 「→ 이동」 버튼 */
+  .addr-bar .ab-go {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 0;
+    font: 12px var(--r-font, inherit);
+    color: var(--tb-ink);
+    background: var(--tb-win);
+    box-shadow: var(--u-bevel-up);
+    cursor: var(--cur-pointer, pointer);
+  }
+  .addr-bar .ab-go i {
+    width: 12px;
+    height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M1 5h6V2l4 4-4 4V7H1z' fill='%232fa84f' stroke='%230a5a20'/%3E%3C/svg%3E") center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+  .addr-bar .ab-go:active {
+    box-shadow: var(--u-bevel-dn);
+  }
+  .addr-bar .ab-go:active i {
+    transform: translate(1px, 1px);
+  }
+}
