@@ -2430,3 +2430,52 @@ body::before {
     background: var(--tb-navy);
   }
 }
+
+
+/* =========================================================
+   창 · 작업 표시줄 비율 조정 (바탕화면이 넉넉히 보이게)
+   - 위는 살짝, 아래(작업 표시줄 위)는 넉넉하게 띄우고 창을 가운데에
+   - 작업 표시줄 블록보다 아래 (맨 아래)에 붙이세요
+   ========================================================= */
+:root {
+  --win-width: max(1220px, 56vw);   /* 창 너비 = 화면 너비의 56% (단, 메인 캔버스가 안 잘리게 최소 1220px) */
+  --win-top: 5vh;        /* 화면 위 ~ 창 위 (화면 높이의 5%) */
+  --win-bottom: 9vh;     /* 창 아래 ~ 작업 표시줄 (화면 높이의 9%) */
+  --win-side: 34px;      /* 화면이 좁을 때 양옆 최소 여백 */
+  --taskbar-h: 36px;     /* 작업 표시줄 높이 */
+}
+
+@media (min-width: 621px) {
+  body {
+    padding:
+      var(--win-top)
+      max(var(--win-side), calc((100vw - var(--win-width)) / 2))
+      calc(var(--win-bottom) + var(--taskbar-h)) !important;
+  }
+
+  /* 작업 표시줄 — 조금 더 두툼하게 */
+  .taskbar {
+    padding: 3px 4px !important;
+    gap: 5px !important;
+    font-size: 13px !important;
+  }
+  .taskbar button {
+    height: 28px !important;
+    padding: 0 10px 0 6px !important;
+  }
+  .taskbar .tb-task {
+    width: 210px !important;
+  }
+  .taskbar .tb-tray {
+    height: 28px !important;
+  }
+  .taskbar .tb-sep {
+    height: 26px !important;
+  }
+
+  /* 음악 플레이어 = 창 오른쪽 바탕화면, 창 아래 끝과 높이 맞춤 */
+  .bgm {
+    right: 24px !important;
+    bottom: calc(var(--taskbar-h) + var(--win-bottom)) !important;
+  }
+}
