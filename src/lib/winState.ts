@@ -42,3 +42,40 @@ export function useWinState(): WinState {
   }, []);
   return s;
 }
+
+/* ---------- 음악 플레이어 보이기 · 숨기기 (사용자 추가) ----------
+   작업 표시줄 「Music」 버튼과 플레이어 제목줄 × 버튼이 같이 쓴다.
+   숨겨도 음악은 계속 재생 (화면에서만 사라짐) · 마지막 상태를 브라우저가 기억 */
+const BGM_KEY = 'ohome.bgm.hidden';
+const BGM_EVT = 'ohome-bgm';
+let bgmShown: boolean | null = null;
+
+function readBgm(): boolean {
+  if (bgmShown === null) {
+    let hidden = false;
+    try { hidden = localStorage.getItem(BGM_KEY) === '1'; } catch { /* 무시 */ }
+    bgmShown = !hidden;
+  }
+  return bgmShown;
+}
+
+export function setBgmShown(v: boolean) {
+  bgmShown = v;
+  document.body.classList.toggle('bgm-off', !v);
+  try { localStorage.setItem(BGM_KEY, v ? '0' : '1'); } catch { /* 무시 */ }
+  window.dispatchEvent(new Event(BGM_EVT));
+}
+
+export function useBgmShown(): boolean {
+  const [s, set] = useState(true);
+  useEffect(() => {
+    const v = readBgm();
+    set(v);
+    document.body.classList.toggle('bgm-off', !v);
+    const on = () => set(readBgm());
+    window.addEventListener(BGM_EVT, on);
+    return () => window.removeEventListener(BGM_EVT, on);
+  }, []);
+  return s;
+}
+
