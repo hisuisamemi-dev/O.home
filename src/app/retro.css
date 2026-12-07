@@ -2112,7 +2112,4 @@ body::before {
     box-shadow: var(--u-bevel-dn);
     background-position: calc(50% + 1px) calc(50% + 1px);
   }
-  /* 갈 곳이 없을 때 = 흐린 회색 화살표 */
-  .addr-bar .ab-back:disabled { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M1 6l5-5v3h5v4H6v3z' fill='%23c3c7cf' stroke='%238a909c'/%3E%3C/svg%3E"); cursor: default; }
-  .addr-bar .ab-fwd:disabled  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M11 6L6 1v3H1v4h5v3z' fill='%23c3c7cf' stroke='%238a909c'/%3E%3C/svg%3E");  cursor: default; }
 }
