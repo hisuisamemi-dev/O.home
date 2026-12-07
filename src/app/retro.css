@@ -2509,3 +2509,40 @@ body::before {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M6 2h8v2H8v8H6z' fill='%230d2a8a'/%3E%3Cpath d='M12 4h2v7h-2z' fill='%230d2a8a'/%3E%3Crect x='2' y='10' width='5' height='4' fill='%233a78e8' stroke='%230d2a8a'/%3E%3Crect x='9' y='9' width='5' height='4' fill='%233a78e8' stroke='%230d2a8a'/%3E%3C/svg%3E") !important;
   }
 }
+
+
+/* =========================================================
+   음악 플레이어 제목줄 × 버튼 (누르면 플레이어 숨김 · 음악은 계속)
+   - 작업 표시줄 「Music」 버튼으로 다시 표시 / PC 전용
+   ========================================================= */
+.bgm .bgm-close {
+  display: none;
+}
+@media (min-width: 621px) {
+  .bgm .bgm-close {
+    display: block;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 2;
+    width: 16px !important;
+    height: 14px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: var(--w-win, var(--tb-win)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM6 0h2v1h-2zM1 1h2v1h-2zM5 1h2v1h-2zM2 2h4v1h-4zM3 3h2v1h-2zM2 4h4v1h-4zM1 5h2v1h-2zM5 5h2v1h-2zM0 6h2v1h-2zM6 6h2v1h-2z' fill='%23000'/%3E%3C/svg%3E") 4px 3px / 8px 7px no-repeat !important;
+    box-shadow: var(--u-bevel-up) !important;
+    image-rendering: pixelated;
+    cursor: var(--cur-pointer, pointer);
+  }
+  .bgm .bgm-close:active {
+    box-shadow: var(--u-bevel-dn) !important;
+    background-position: 5px 4px !important;
+  }
+  /* 접혀서 디스크만 남았을 때는 숨김 */
+  .bgm.folded .bgm-close {
+    display: none;
+  }
+}
