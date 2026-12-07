@@ -2073,3 +2073,9 @@ body::before {
     aspect-ratio: var(--ar, 1 / 1) !important;
   }
 }
+
+@media (max-width: 620px) {
+  .wgt:has(> .login-box) {
+    order: 999 !important;
+  }
+}
