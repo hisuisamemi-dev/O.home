@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { backend } from '@/lib/backend';
-import { useWinState, winTaskClick } from '@/lib/winState';
+import { useWinState, winTaskClick, useBgmShown, setBgmShown } from '@/lib/winState';
 
 /* ===== 여기만 고치면 됩니다 ===== */
 const START_TEXT = 'Start';              // 시작 버튼 글자
@@ -16,25 +16,6 @@ const CLOCK_24H = false;                 // true = 14:50 / false = 오후 2:50
 const START_LINKS: { label: string; href: string }[] = [
 ];
 /* ============================== */
-
-/* ---------- 음악 플레이어 보이기 · 숨기기 ----------
-   - 숨겨도 음악은 계속 재생돼요 (화면에서만 사라짐)
-   - 마지막 상태를 브라우저가 기억 */
-const BGM_KEY = 'ohome.bgm.hidden';
-
-function useBgmToggle(): [boolean, () => void] {
-  const [shown, setShown] = useState(true);
-  useEffect(() => {
-    let hidden = false;
-    try { hidden = localStorage.getItem(BGM_KEY) === '1'; } catch { /* 무시 */ }
-    setShown(!hidden);
-  }, []);
-  useEffect(() => {
-    document.body.classList.toggle('bgm-off', !shown);
-    try { localStorage.setItem(BGM_KEY, shown ? '0' : '1'); } catch { /* 무시 */ }
-  }, [shown]);
-  return [shown, () => setShown(v => !v)];
-}
 
 /* ---------- 방문자 수 (오늘 · 전체) ----------
    - 같은 브라우저는 하루 한 번만 센다
@@ -83,7 +64,7 @@ export function Taskbar() {
   const router = useRouter();
   const win = useWinState();
   const visits = useVisits();
-  const [bgmShown, toggleBgm] = useBgmToggle();
+  const bgmShown = useBgmShown();
   const [open, setOpen] = useState(false);
   const [now, setNow] = useState<Date | null>(null);   // 화면이 뜬 뒤에만 시계를 그림 (서버 시간과 어긋남 방지)
   const boxRef = useRef<HTMLDivElement>(null);
@@ -140,7 +121,7 @@ export function Taskbar() {
         <i aria-hidden="true" />{TASK_TEXT}
       </button>
       {/* 음악 플레이어 버튼 — 보이면 눌린 모양, 누르면 숨기기 ↔ 보이기 */}
-      <button type="button" className={`tb-task tb-music ${bgmShown ? 'on' : ''}`} onClick={toggleBgm}>
+      <button type="button" className={`tb-task tb-music ${bgmShown ? 'on' : ''}`} onClick={() => setBgmShown(!bgmShown)}>
         <i aria-hidden="true" />{MUSIC_TEXT}
       </button>
 
