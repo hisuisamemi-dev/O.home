@@ -1997,3 +1997,68 @@ body::before {
       6px 6px 0 rgba(0, 0, 0, 0.28) !important;
   }
 }
+
+
+/* =========================================================
+   LATEST 글 목록 = 오목한 흰 칸 안의 한 줄 목록 (윈도우 98)
+   ========================================================= */
+.latest-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  background: #fff;
+  box-shadow: var(--u-field);
+}
+.latest-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px;
+  font-size: 13px;
+  color: var(--tb-ink);
+  border-bottom: 1px dotted var(--tb-edge);
+  cursor: var(--cur-pointer, pointer);
+}
+.latest-list li:last-child {
+  border-bottom: none;
+}
+/* 마우스 올리면 = 남색 선택줄 */
+.latest-list li:hover {
+  color: #fff;
+  background: var(--tb-navy);
+}
+/* 분류 이름표 (그림 · 일기 · 게시판 이름) */
+.latest-list .ll-tag {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-family: var(--r-font, monospace);
+  font-size: 11px;
+  color: var(--tb-ink);
+  background: var(--tb-win);
+  box-shadow: var(--u-bevel-up);
+}
+/* 제목 — 길면 … 으로 자르기 */
+.latest-list .ll-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.latest-list .ll-date {
+  flex-shrink: 0;
+  font-family: var(--r-font, monospace);
+  font-size: 11px;
+  color: var(--tb-edge);
+}
+.latest-list li:hover .ll-date {
+  color: #dfe6ff;
+}
+.latest-list .ll-empty {
+  cursor: default;
+  color: var(--tb-edge);
+}
+.latest-list .ll-empty:hover {
+  color: var(--tb-edge);
+  background: none;
+}
