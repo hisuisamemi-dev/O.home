@@ -2113,3 +2113,92 @@ body::before {
     background-position: calc(50% + 1px) calc(50% + 1px);
   }
 }
+
+
+/* =========================================================
+   갤러리 썸네일 = 3.5인치 플로피 디스크
+   - 위: 은색 셔터 / 가운데: 흰 라벨 위에 그림 / 오른쪽 위: 깎인 모서리
+   - 맨 아래에 두세요 (공통 UI · 페이지 블록보다 아래)
+   ========================================================= */
+:root {
+  --fd-body: #2c3f8f;        /* 디스크 몸통 색 — 바꾸고 싶으면 여기만! */
+  --fd-label: #fbfbf7;       /* 라벨 종이 색 */
+  --fd-line: #9fb3e8;        /* 라벨 맨 위 색 띠 */
+  --fd-cut: var(--win-inside, #fff);  /* 깎인 모서리 = 뒤 배경색과 같게 */
+}
+
+.g3 .g-item {
+  position: relative;
+  padding: 36px 14px 18px !important;
+  border: none !important;
+  border-radius: 3px 0 3px 3px !important;
+  background: var(--fd-body) !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.22),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.35),
+    3px 3px 0 rgba(0, 0, 0, 0.25) !important;
+  overflow: hidden;
+}
+
+/* 위쪽 은색 셔터 (+ 안쪽 검은 구멍) */
+.g3 .g-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24%;
+  width: 52%;
+  height: 28px;
+  border-radius: 0 0 2px 2px;
+  background:
+    linear-gradient(#1c2130, #1c2130) 64% 5px / 16% 17px no-repeat,
+    linear-gradient(180deg, #f1f3f6, #b9bfca 70%, #9aa1ad);
+  box-shadow:
+    inset 1px 0 0 #fff,
+    inset -1px -1px 0 #6d7482;
+  z-index: 2;
+}
+
+/* 오른쪽 위 깎인 모서리 */
+.g3 .g-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(225deg, var(--fd-cut) 50%, transparent 50%);
+  z-index: 3;
+}
+
+/* 그림 = 라벨 종이 위쪽 (맨 위에 색 띠 한 줄) */
+.g3 .g-item .thumb {
+  padding: 8px 8px 0;
+  border-radius: 3px 3px 0 0;
+  background:
+    linear-gradient(var(--fd-line), var(--fd-line)) 0 0 / 100% 4px no-repeat,
+    var(--fd-label);
+  overflow: visible;
+}
+.g3 .g-item .thumb > div {
+  inset: 8px 8px 0 !important;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* 제목 = 라벨 아래쪽 (밑줄 한 줄) */
+.g3 .g-item .info {
+  padding: 8px 10px 10px !important;
+  border-radius: 0 0 3px 3px;
+  background: var(--fd-label);
+}
+.g3 .g-item .info b {
+  padding-bottom: 3px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid #c9d3ea;
+}
+.g3 .g-item .info b {
+  color: #1c2340 !important;
+}
+.g3 .g-item .info small {
+  color: #6b7390 !important;
+}
