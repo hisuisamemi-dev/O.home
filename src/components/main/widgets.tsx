@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { WidgetConf, useMainStore, WIDGET_META, decoSlides } from '@/lib/mainStore';
 import { useAuth } from '@/lib/auth';
-import { boardEntries, useMenuSettings, buildMenu, canViewHref } from '@/lib/menuStore';
+import { boardEntries, useMenuSettings, buildMenu, canViewHref, extraBoardHref } from '@/lib/menuStore';
 import { sectionHref, MAIN_SEC, useSections, sectionMenuEntries } from '@/lib/sectionStore';
 import { useCustomLinks, linkEntries } from '@/lib/linkStore';
 import { useBoards } from '@/lib/boardStore';
@@ -14,7 +14,8 @@ import { ColorField } from '@/components/ui/ColorField';
 import { useFonts } from '@/lib/fontStore';
 import { BannerEditor, BannerSlide, DEMO_SLIDES, DdayEditor, DecoEditor, TodoEditor, TodoSetItem } from '@/components/main/widgetEditors';
 import { CroppedBlobImg, CropValue } from '@/components/ui/CropEditor';
-import { useLocalList } from '@/lib/postStore';
+import { useLocalList, Post, BOARD_SEED } from '@/lib/postStore';
+import { MAIN_BOARD_ID } from '@/lib/boardStore';
 import { RoadItem, ROAD_SEED, BackupPost, BACKUP_SEED } from '@/lib/galleryStore';
 import { DiaryPost, DIARY_SEED, Mood, MOOD_SEED, moodTint } from '@/lib/diaryStore';
 import { useSched, eventColor } from '@/lib/schedStore';
@@ -193,50 +194,56 @@ export function DiaryWidget() {
   );
 }
 
-/* ---------- LATEST (최신 그림 — 로드비 + 갤러리 통합 최신 3장, v1.9 사용자 피드백) ---------- */
+/* ---------- LATEST (글 목록형 — 갤러리·다이어리·게시판의 최신 글을 제목으로) ---------- */
+const LATEST_COUNT = 6;   // 몇 줄까지 보일지 — 위젯 크기에 맞춰 숫자만 바꾸면 돼요
+
 export function LatestWidget() {
   const router = useRouter();
   const { user, isAdmin } = useAuth();
-  const [roads] = useLocalList<RoadItem>('ohome.road.v1', ROAD_SEED);
   const [backups] = useLocalList<BackupPost>('ohome.backup.v1', BACKUP_SEED);
-  /* 메뉴에서 비공개로 둔 곳은 빼고 모은다 (v2.0 사용자 발견) — 로드비와 갤러리를 함께 보여 주는
-     위젯이라 **소스별로** 따진다. 한쪽만 비공개면 나머지는 그대로 나온다. */
+  const [diaries] = useLocalList<DiaryPost>('ohome.diary.v1', DIARY_SEED);
+  const [posts] = useLocalList<Post>('ohome.board.v1', BOARD_SEED);
+  const { boards } = useBoards();
   const [menuSet] = useMenuSettings();
   const viewer = { loggedIn: !!user, isAdmin, id: user?.id };
-  const seeRoad = canViewHref(menuSet, '/loadb', viewer);
-  const seeGal = canViewHref(menuSet, '/gallery', viewer);
-  const latest = [
-    ...(seeRoad ? roads : []).filter(it => canViewHref(menuSet, sectionHref('roadview', it.secId ?? MAIN_SEC), viewer)).map(it => ({
-      id: `r-${it.id}`, date: it.date, ref: it.imgId ?? it.imgUrl, ph: it.ph,
-      href: '/loadb', tip: `로드비 · No.${String(it.no ?? 0).padStart(3, '0')}`,
-    })),
-    // 갤러리 — 전체공개 + 접기 없는 게시물의 대표(첫) 이미지
-    ...(seeGal ? backups : [])
+  const boardHref = (id?: string) => (!id || id === MAIN_BOARD_ID ? '/board' : extraBoardHref(id));
+
+  // 메뉴에서 비공개로 둔 곳 · 비밀글 · 비공개 글은 빼고 모은다
+  const items = [
+    ...backups
       .filter(p => canViewHref(menuSet, sectionHref('gallery', p.secId ?? MAIN_SEC), viewer))
-      .filter(p => p.visibility === 'public' && !p.fold).map(p => ({
-      id: `b-${p.id}`, date: p.date, ref: p.images[0], ph: p.phList[0] ?? 'cool',
-      href: `/gallery/${p.id}`, tip: `갤러리 · ${p.title}`,
-    })),
-  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  const phFallback = ['cool', 'warm', 'red'];
-  if (!seeRoad && !seeGal) return null;   // 둘 다 비공개면 위젯 자체를 띄우지 않는다 (v2.0)
+      .filter(p => p.visibility === 'public')
+      .map(p => ({ id: `g-${p.id}`, tag: '그림', title: p.title, date: p.date, href: `/gallery/${p.id}` })),
+    ...diaries
+      .filter(p => canViewHref(menuSet, sectionHref('diary', p.secId ?? MAIN_SEC), viewer))
+      .filter(p => p.visibility === 'public' || (p.visibility === 'member' && !!user))
+      .map(p => ({ id: `d-${p.id}`, tag: '일기', title: p.title, date: p.date, href: `/diary#${p.id}` })),
+    ...posts
+      .filter(p => !p.secret && canViewHref(menuSet, boardHref(p.boardId), viewer))
+      .map(p => ({
+        id: `p-${p.id}`,
+        tag: boards.find(b => b.id === (p.boardId ?? MAIN_BOARD_ID))?.name ?? '글',
+        title: p.title, date: p.date, href: `/board/${p.id}`,
+      })),
+  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST_COUNT);
+
   return (
     <div className="panel widget" style={{ margin: 0 }}>
-      <h4>LATEST <span className="more" onClick={() => router.push('/gallery')}>더보기 ›</span></h4>
-      <div className="latest-grid">
-        {[0, 1, 2].map(i => {
-          const it = latest[i];
-          return (
-            <div key={it?.id ?? i} style={{ aspectRatio: '1', borderRadius: 9, overflow: 'hidden', position: 'relative', cursor: it ? 'pointer' : undefined }}
-              onClick={() => { if (it) router.push(it.href); }} data-tip={it?.tip}>
-              <BlobImg fileRef={it?.ref} ph={it?.ph || phFallback[i]} />
-            </div>
-          );
-        })}
-      </div>
+      <h4>LATEST</h4>
+      <ul className="latest-list">
+        {items.map(it => (
+          <li key={it.id} onClick={() => router.push(it.href)}>
+            <span className="ll-tag">{it.tag}</span>
+            <span className="ll-title">{it.title || '(제목 없음)'}</span>
+            <span className="ll-date">{it.date.slice(5, 10).replace('-', '.')}</span>
+          </li>
+        ))}
+        {items.length === 0 && <li className="ll-empty">아직 올라온 글이 없습니다</li>}
+      </ul>
     </div>
   );
 }
+
 
 /* ---------- D-DAY (4.12 — 스케줄러 연동은 3차) ---------- */
 interface DdayItem { title: string; date: string; plusOne?: boolean }
