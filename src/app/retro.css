@@ -2202,3 +2202,9 @@ body::before {
 .g3 .g-item .info small {
   color: #6b7390 !important;
 }
+
+/* 뒤로·앞으로 버튼이 맨 왼쪽일 때 간격 */
+@media (min-width: 621px) {
+  .addr-bar .ab-back { margin-left: 0; }
+  .addr-bar .ab-fwd  { margin-right: 6px; }
+}
