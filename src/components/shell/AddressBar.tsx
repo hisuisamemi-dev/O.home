@@ -12,17 +12,11 @@ const BACK_TITLE = '뒤로';   // 뒤로 버튼에 마우스를 올리면 뜨는
 const FWD_TITLE = '앞으로';  // 앞으로 버튼에 마우스를 올리면 뜨는 글자
 /* ============================== */
 
-// 크롬·엣지는 「갈 수 있는지」를 알려 줘서 못 갈 때 버튼을 흐리게 만든다 (다른 브라우저는 늘 켜 둠)
-type NavApi = { canGoBack?: boolean; canGoForward?: boolean };
-const navApi = (): NavApi | undefined =>
-  typeof window === 'undefined' ? undefined : (window as unknown as { navigation?: NavApi }).navigation;
 
 export function AddressBar() {
   const path = usePathname();
   const router = useRouter();
   const [value, setValue] = useState('');
-  const [canBack, setCanBack] = useState(true);
-  const [canFwd, setCanFwd] = useState(true);
 
   // 페이지가 바뀔 때마다 지금 주소로 채우기 (한글 주소도 읽을 수 있게 풀어서)
   useEffect(() => {
@@ -30,9 +24,6 @@ export function AddressBar() {
     let shown = origin + pathname + search + hash;
     try { shown = decodeURI(shown); } catch { /* 그대로 */ }
     setValue(shown);
-    const n = navApi();
-    setCanBack(n?.canGoBack ?? true);
-    setCanFwd(n?.canGoForward ?? true);
   }, [path]);
 
   const go = () => {
@@ -60,13 +51,15 @@ export function AddressBar() {
         />
         <b className="ab-drop" aria-hidden="true" />
       </div>
-      <button type="button" className="ab-nav ab-back" title={BACK_TITLE} aria-label={BACK_TITLE}
-        disabled={!canBack} onClick={() => router.back()} />
-      <button type="button" className="ab-nav ab-fwd" title={FWD_TITLE} aria-label={FWD_TITLE}
-        disabled={!canFwd} onClick={() => router.forward()} />
       <button type="button" className="ab-go" onClick={go}>
         <i aria-hidden="true" />{GO_TEXT}
       </button>
+      {/* 이동 버튼 오른쪽에 ◀ 뒤로 · ▶ 앞으로 (늘 켜져 있음) */}
+      <button type="button" className="ab-nav ab-back" title={BACK_TITLE} aria-label={BACK_TITLE}
+        onClick={() => router.back()} />
+      <button type="button" className="ab-nav ab-fwd" title={FWD_TITLE} aria-label={FWD_TITLE}
+        onClick={() => router.forward()} />
     </div>
   );
 }
+
