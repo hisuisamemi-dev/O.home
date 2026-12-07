@@ -2062,3 +2062,14 @@ body::before {
   color: var(--tb-edge);
   background: none;
 }
+
+/* =========================================================
+   모바일 이미지 위젯 = PC에서 정한 비율 그대로 (로고·배너 잘림 방지)
+   ========================================================= */
+@media (max-width: 620px) {
+  .deco-wgt {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: var(--ar, 1 / 1) !important;
+  }
+}
