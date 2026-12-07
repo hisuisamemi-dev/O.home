@@ -15,6 +15,7 @@ import { useBlobUrl } from '@/lib/blobStore';
 import { refreshPage } from '@/lib/pageRefresh';
 import { useToast } from '@/components/ui/Toast';
 import { KToggle } from '@/components/ui/Kit';
+import { winMinimize, winToggleMax, winClose } from '@/lib/winState';
 import {
   Notif, NotifType, NOTIF_EVENT, NOTIF_TYPE_LABEL,
   readNotifs, markRead, markAllRead, clearReadNotifs, notifSettings, setNotifSetting, syncNotifs, selfTestNotif,
@@ -302,11 +303,11 @@ export function TopBar() {
       ) : (
         <button className="login-link" onClick={() => nav('/login')}>로그인</button>
       )}
-          {/* 제목줄 오른쪽 _ □ × — 눌리는 모양만 (기능 없음) */}
-      <div className="win-ctl" aria-hidden="true">
-        <button type="button" tabIndex={-1} className="wc-min" />
-        <button type="button" tabIndex={-1} className="wc-max" />
-        <button type="button" tabIndex={-1} className="wc-cls" />
+           {/* 제목줄 오른쪽 _ □ × — 최소화 · 최대화 · 닫기 (작업 표시줄 창 버튼으로 다시 띄움) */}
+      <div className="win-ctl">
+        <button type="button" className="wc-min" aria-label="최소화" onClick={winMinimize} />
+        <button type="button" className="wc-max" aria-label="최대화" onClick={winToggleMax} />
+        <button type="button" className="wc-cls" aria-label="닫기" onClick={winClose} />
       </div>
     </header>
   );
