@@ -526,7 +526,9 @@ export function DecoWidget({ conf }: { conf: WidgetConf }) {
         margin: wPx ? '0 auto' : undefined,
         aspectRatio: conf.h == null && !hPx ? '1/1' : undefined, // 크기 동결 전 기본 정사각
         borderRadius: rounded ? 'var(--radius)' : 0,
-      }}>
+      // 모바일에서도 PC 위젯 비율 그대로 (사용자 수정)
+        '--ar': wPx && hPx ? `${wPx} / ${hPx}` : conf.w && conf.h ? `${conf.w} / ${conf.h}` : '1 / 1',
+      } as React.CSSProperties}>
       {/* 클릭은 이미지 위에서만 (v2.0 사용자 요청) — 예전에는 위젯 칸 전체가 눌렸다.
           꽉 채움은 이미지가 칸을 채우므로 그대로 칸 전체, 비율 유지는 그림 픽셀 기준(투명 제외) */}
       {cur
