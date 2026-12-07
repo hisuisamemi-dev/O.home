@@ -2208,3 +2208,225 @@ body::before {
   .addr-bar .ab-back { margin-left: 0; }
   .addr-bar .ab-fwd  { margin-right: 6px; }
 }
+
+/* =========================================================
+   바탕화면 작업 표시줄 + 방문자 수 + 시계 · 창 최소화/최대화/닫기
+   (윈도우 98 느낌) — PC 전용
+   - 예전 「바탕화면 작업 표시줄」 블록이 있으면 지우고 이걸로 바꾸세요
+   - 맨 아래에 붙이세요
+   ========================================================= */
+:root {
+  --taskbar-h: 30px;        /* 작업 표시줄 높이 */
+  --win-width: 1220px;      /* 창 너비 (1220보다 작으면 메인이 가로로 스크롤돼요) */
+  --win-gap: 34px;          /* 화면 가장자리와 창 사이 여백 (늘릴수록 창이 작아져요) */
+}
+
+.taskbar {
+  display: none;
+}
+
+@media (min-width: 621px) {
+  /* 창 아래쪽 = 작업 표시줄 높이만큼 더 띄우기 */
+  body {
+    padding-bottom: calc(var(--win-gap) + var(--taskbar-h)) !important;
+  }
+
+  /* 음악 플레이어 = 작업 표시줄 위로 */
+  .bgm {
+    bottom: calc(var(--taskbar-h) + 14px) !important;
+  }
+  .bgm.bgm-left {
+    bottom: var(--taskbar-h) !important;
+  }
+
+  /* ---------- 창 상태 ---------- */
+  /* 최소화 · 닫기 = 창 숨김 (바탕화면만 보임) */
+  body.win-hidden .topbar,
+  body.win-hidden .addr-bar,
+  body.win-hidden #appMain {
+    visibility: hidden !important;
+  }
+  /* 최대화 = 여백 없이 화면 가득 */
+  body.win-max {
+    padding: 0 0 var(--taskbar-h) 0 !important;
+  }
+  /* 최대화 중에는 □ 아이콘을 「원래 크기」 모양으로 */
+  body.win-max .topbar .win-ctl .wc-max {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h7v1H2zM2 1h7v1H2zM2 2h1v1H2zM8 2h1v4H8zM6 5h3v1H6zM0 3h6v1H0zM0 4h6v1H0zM0 5h1v4H0zM5 5h1v4H5zM0 8h6v1H0z' fill='%23000'/%3E%3C/svg%3E") !important;
+  }
+
+  /* ---------- 작업 표시줄 본체 ---------- */
+  .taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    height: var(--taskbar-h);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 3px;
+    box-sizing: border-box;
+    font: 12px var(--r-font, sans-serif);
+    color: var(--tb-ink);
+    background: var(--tb-win);
+    box-shadow: inset 0 1px 0 #dfe1e6, inset 0 2px 0 #fff;
+  }
+  .taskbar button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 8px 0 5px;
+    border: none;
+    border-radius: 0;
+    font: inherit;
+    color: inherit;
+    background: var(--tb-win);
+    box-shadow: var(--u-bevel-up);
+    cursor: var(--cur-pointer, pointer);
+    white-space: nowrap;
+  }
+  .taskbar button i,
+  .taskbar .tb-visit i {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    background: center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+
+  /* 시작 버튼 */
+  .taskbar .tb-start {
+    font-weight: 700;
+  }
+  .taskbar .tb-start i {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='1' y='1' width='14' height='14' fill='%233a78e8' stroke='%230d2a8a'/%3E%3Cpath d='M3 10h10v4H3z' fill='%239fd0ff'/%3E%3Cpath d='M5 10L9 3l1 7z' fill='%23fff' stroke='%230d2a8a'/%3E%3Cpath d='M3 11h2M7 12h2M11 11h2' stroke='%23fff'/%3E%3C/svg%3E");
+  }
+  .taskbar .tb-start:active,
+  .taskbar .tb-start.on {
+    box-shadow: var(--u-bevel-dn);
+    padding-top: 2px;
+    padding-left: 6px;
+  }
+
+  /* 세로 구분선 */
+  .taskbar .tb-sep {
+    width: 2px;
+    height: 22px;
+    margin: 0 2px;
+    border-left: 1px solid var(--tb-edge);
+    border-right: 1px solid #fff;
+  }
+
+  /* 창 버튼 — 창이 떠 있으면 눌린 채 (체크무늬), 숨어 있으면 튀어나온 버튼 */
+  .taskbar .tb-task {
+    width: 180px;
+    font-weight: 700;
+    overflow: hidden;
+  }
+  .taskbar .tb-task i {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='1' y='2' width='14' height='12' fill='%23fff' stroke='%23000'/%3E%3Crect x='1' y='2' width='14' height='3' fill='%230d2a8a'/%3E%3Cpath d='M12 3h2' stroke='%23fff'/%3E%3C/svg%3E");
+  }
+  .taskbar .tb-task.on {
+    box-shadow: var(--u-bevel-dn);
+    background: var(--tb-win)
+      conic-gradient(#fff 25%, var(--tb-win) 0 50%, #fff 0 75%, var(--tb-win) 0)
+      0 0 / 2px 2px;
+  }
+
+  /* 오른쪽 칸 = 오목한 칸 (방문자 수 + 시계) */
+  .taskbar .tb-tray {
+    margin-left: auto;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px 0 6px;
+    box-shadow: inset 1px 1px 0 var(--tb-edge), inset -1px -1px 0 #fff;
+  }
+  .taskbar .tb-visit {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .taskbar .tb-visit i {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Ccircle cx='6' cy='5' r='2.5' fill='%233a78e8' stroke='%230d2a8a'/%3E%3Cpath d='M2 13c0-3 2-4.5 4-4.5s4 1.5 4 4.5z' fill='%233a78e8' stroke='%230d2a8a'/%3E%3Ccircle cx='11' cy='6' r='2' fill='%239fd0ff' stroke='%230d2a8a'/%3E%3Cpath d='M9 13c0-2 1-3.5 2.5-3.5S14 11 14 13z' fill='%239fd0ff' stroke='%230d2a8a'/%3E%3C/svg%3E");
+  }
+  .taskbar .tb-visit em {
+    font-style: normal;
+    font-size: 10px;
+    color: var(--tb-edge);
+    margin-left: 4px;
+  }
+  /* 방문자 수와 시계 사이 세로선 */
+  .taskbar .tb-clock {
+    padding-left: 10px;
+    border-left: 1px solid var(--tb-edge);
+    box-shadow: inset 1px 0 0 #fff;
+  }
+  .taskbar .tb-visit + .tb-clock {
+    margin-left: 0;
+  }
+  .taskbar .tb-clock:first-child {
+    padding-left: 0;
+    border-left: none;
+    box-shadow: none;
+  }
+
+  /* ---------- 시작 메뉴 (지금은 빈 메뉴) ---------- */
+  .taskbar .tb-menu {
+    position: absolute;
+    left: 3px;
+    bottom: calc(100% - 1px);
+    display: flex;
+    min-width: 190px;
+    min-height: 200px;       /* 링크가 없어도 이만큼은 열림 */
+    padding: 3px;
+    background: var(--tb-win);
+    box-shadow: var(--u-bevel-up), 3px 3px 0 rgba(0, 0, 0, 0.25);
+  }
+  .taskbar .tb-band {
+    width: 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    background: linear-gradient(0deg, var(--tb-navy), var(--tb-blue));
+  }
+  .taskbar .tb-band span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+  }
+  .taskbar .tb-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .taskbar .tb-menu li > button {
+    width: 100%;
+    height: 30px;
+    padding: 0 10px 0 8px;
+    gap: 8px;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+  }
+  .taskbar .tb-menu li > button i {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M2 1h8l4 4v10H2z' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M10 1v4h4' fill='none' stroke='%23000'/%3E%3Ccircle cx='8' cy='10' r='3' fill='%233a78e8'/%3E%3C/svg%3E");
+  }
+  .taskbar .tb-menu li:hover > button {
+    color: #fff;
+    background: var(--tb-navy);
+  }
+}
