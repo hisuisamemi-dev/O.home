@@ -38,6 +38,11 @@ export function AddressBar() {
 
   return (
     <div className="addr-bar">
+      {/* 맨 왼쪽(주소(D) 앞)에 ◀ 뒤로 · ▶ 앞으로 (늘 켜져 있음) */}
+      <button type="button" className="ab-nav ab-back" title={BACK_TITLE} aria-label={BACK_TITLE}
+        onClick={() => router.back()} />
+      <button type="button" className="ab-nav ab-fwd" title={FWD_TITLE} aria-label={FWD_TITLE}
+        onClick={() => router.forward()} />
       <span className="ab-label">{LABEL}</span>
       <div className="ab-field">
         <i className="ab-icon" aria-hidden="true" />
@@ -54,12 +59,6 @@ export function AddressBar() {
       <button type="button" className="ab-go" onClick={go}>
         <i aria-hidden="true" />{GO_TEXT}
       </button>
-      {/* 이동 버튼 오른쪽에 ◀ 뒤로 · ▶ 앞으로 (늘 켜져 있음) */}
-      <button type="button" className="ab-nav ab-back" title={BACK_TITLE} aria-label={BACK_TITLE}
-        onClick={() => router.back()} />
-      <button type="button" className="ab-nav ab-fwd" title={FWD_TITLE} aria-label={FWD_TITLE}
-        onClick={() => router.forward()} />
     </div>
   );
 }
-
