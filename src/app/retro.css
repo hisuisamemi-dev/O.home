@@ -2079,3 +2079,40 @@ body::before {
     order: 999 !important;
   }
 }
+
+
+/* =========================================================
+   주소창 ◀ 뒤로 · ▶ 앞으로 버튼 (이동 버튼 왼쪽)
+   - 주소창 블록보다 아래에 붙이세요
+   ========================================================= */
+@media (min-width: 621px) {
+  .addr-bar .ab-nav {
+    flex-shrink: 0;
+    width: 26px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background-color: var(--tb-win);
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-size: 12px 12px;
+    box-shadow: var(--u-bevel-up);
+    image-rendering: pixelated;
+    cursor: var(--cur-pointer, pointer);
+  }
+  .addr-bar .ab-back { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M1 6l5-5v3h5v4H6v3z' fill='%233a78e8' stroke='%230d2a8a'/%3E%3C/svg%3E"); }
+  .addr-bar .ab-fwd  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M11 6L6 1v3H1v4h5v3z' fill='%233a78e8' stroke='%230d2a8a'/%3E%3C/svg%3E"); }
+  /* 뒤로 버튼 앞에만 살짝 띄우기 */
+  .addr-bar .ab-back { margin-left: 2px; }
+  .addr-bar .ab-fwd  { margin-left: -4px; }   /* 뒤로·앞으로는 붙여서 한 쌍으로 */
+
+  /* 누르는 동안 = 쏙 들어감 + 화살표 1px 이동 */
+  .addr-bar .ab-nav:active:not(:disabled) {
+    box-shadow: var(--u-bevel-dn);
+    background-position: calc(50% + 1px) calc(50% + 1px);
+  }
+  /* 갈 곳이 없을 때 = 흐린 회색 화살표 */
+  .addr-bar .ab-back:disabled { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M1 6l5-5v3h5v4H6v3z' fill='%23c3c7cf' stroke='%238a909c'/%3E%3C/svg%3E"); cursor: default; }
+  .addr-bar .ab-fwd:disabled  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M11 6L6 1v3H1v4h5v3z' fill='%23c3c7cf' stroke='%238a909c'/%3E%3C/svg%3E");  cursor: default; }
+}
