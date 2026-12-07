@@ -4,6 +4,7 @@
 // 브라우저 정책상 소리 재생은 사용자의 첫 클릭부터 시작
 import React, { useEffect, useRef, useState } from 'react';
 import { useBgm } from '@/lib/bgmStore';
+import { setBgmShown } from '@/lib/winState';
 
 /** 흐르는 글씨 — 재생 중이고 글자가 넘칠 때만 무한 스크롤, 평소엔 말줄임.
  *  넘침 판정은 숨김 측정용 스팬으로 — 마운트 직후(레이아웃·폰트 확정 전) 1회 측정만 하면
@@ -295,6 +296,9 @@ export function BgmPlayer() {
       <div className="vol" ref={volRef} onPointerDown={onVolDrag} data-tip={`볼륨 ${volume}`}>
         <i style={{ width: `${volume}%` }} />
       </div>
+      {/* 제목줄 × — 플레이어 숨기기 (작업 표시줄 Music 버튼으로 다시 표시 · 음악은 계속 재생) (사용자 추가) */}
+      <button className="bgm-close" aria-label="플레이어 닫기" data-tip="닫기"
+        onClick={e => { e.stopPropagation(); setBgmShown(false); }} />
       {/* 접기 — 디스크만 남김 (4.1) · 화살표는 접히는 방향(화면 가장자리 쪽) */}
       <button className="fold-btn" data-tip="접기" onClick={e => { e.stopPropagation(); setFold(true); }}>
         {settings.position === 'bl' ? '«' : '»'}
