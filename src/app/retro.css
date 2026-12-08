@@ -2546,3 +2546,52 @@ body::before {
     display: none;
   }
 }
+
+/* =========================================================
+   플로피 디스크 썸네일 보정
+   ① 몸통 색이 회색으로 덮이던 것 고치기 (공통 「회색 창」 규칙보다 우선)
+   ② 모바일 = 2열 + 셔터·여백을 작게 (작은 화면에서 비율 유지)
+   - 플로피 디스크 블록보다 아래 (맨 아래)에 두세요
+   ========================================================= */
+.g3 .g-item.panel {
+  background: var(--fd-body) !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.22),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.35),
+    3px 3px 0 rgba(0, 0, 0, 0.25) !important;
+}
+
+@media (max-width: 620px) {
+  .g3 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px !important;
+  }
+  .g3 .g-item.panel {
+    padding: 24px 8px 10px !important;
+  }
+  /* 셔터 = 조금 작게 */
+  .g3 .g-item::before {
+    height: 18px;
+    background:
+      linear-gradient(#1c2130, #1c2130) 64% 3px / 16% 11px no-repeat,
+      linear-gradient(180deg, #f1f3f6, #b9bfca 70%, #9aa1ad);
+  }
+  /* 깎인 모서리 = 조금 작게 */
+  .g3 .g-item::after {
+    width: 11px;
+    height: 11px;
+  }
+  /* 라벨 안쪽 여백 줄이기 → 그림이 크게 */
+  .g3 .g-item .thumb {
+    padding: 5px 5px 0;
+  }
+  .g3 .g-item .thumb > div {
+    inset: 5px 5px 0 !important;
+  }
+  .g3 .g-item .info {
+    padding: 6px 7px 7px !important;
+  }
+  .g3 .g-item .info b {
+    font-size: 12px;
+  }
+}
