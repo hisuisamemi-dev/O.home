@@ -1,6 +1,7 @@
 'use client';
 // 창 상태 (사용자 추가) — 제목줄 _ □ × 와 작업 표시줄 창 버튼이 함께 쓴다.
-// 상태는 <body> 클래스(win-hidden · win-max)로 표시하고, CSS가 창을 숨기거나 키운다.
+// 상태는 <body> 클래스(win-min · win-hidden · win-max)로 표시하고, CSS가 창을 접거나 숨기거나 키운다.
+//  _ 최소화 = 제목줄만 남기고 접기 (다시 누르면 펼치기) / × 닫기 = 완전히 사라짐
 import { useEffect, useState } from 'react';
 
 export interface WinState {
@@ -13,13 +14,14 @@ const EVT = 'ohome-win';
 
 function apply() {
   const c = document.body.classList;
-  c.toggle('win-hidden', !!state.hidden);
+  c.toggle('win-min', state.hidden === 'min');          // 제목줄만 남김
+  c.toggle('win-hidden', state.hidden === 'closed');    // 완전히 숨김
   c.toggle('win-max', state.max);
   window.dispatchEvent(new Event(EVT));
 }
 
-/** _ 최소화 */
-export function winMinimize() { state = { ...state, hidden: 'min' }; apply(); }
+/** _ 최소화 — 제목줄만 남기고 접기 · 접힌 상태에서 다시 누르면 펼치기 */
+export function winMinimize() { state = { ...state, hidden: state.hidden === 'min' ? false : 'min' }; apply(); }
 /** □ 최대화 ↔ 원래 크기 */
 export function winToggleMax() { state = { ...state, max: !state.max }; apply(); }
 /** × 닫기 */
@@ -78,4 +80,3 @@ export function useBgmShown(): boolean {
   }, []);
   return s;
 }
-
