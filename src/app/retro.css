@@ -2627,3 +2627,32 @@ body::before {
     0 100%
   );
 }
+
+/* =========================================================
+   창 _ 버튼 = 제목줄만 남기고 접기 (× 는 완전히 사라짐)
+   - 맨 아래에 두세요 / PC 전용
+   ========================================================= */
+@media (min-width: 621px) {
+  /* 제목줄 높이만 남기기 (위·아래 회색 틀 포함) */
+  body.win-min .topbar {
+    height: calc(20px + var(--frame, 0px) * 2) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border-bottom: var(--frame, 0px) solid var(--tb-win) !important;
+    box-shadow:
+      -1px 0 0 #fff,
+      0 -1px 0 #fff,
+      1px 0 0 #0a0a0a,
+      0 1px 0 #0a0a0a,
+      6px 6px 0 rgba(0, 0, 0, 0.28) !important;
+  }
+  /* 메뉴 · 알림 · 프로필은 숨기고 _ □ × 만 남김 */
+  body.win-min .topbar > *:not(.win-ctl) {
+    visibility: hidden !important;
+  }
+  /* 주소창 · 본문 숨기기 */
+  body.win-min .addr-bar,
+  body.win-min #appMain {
+    visibility: hidden !important;
+  }
+}
