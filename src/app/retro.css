@@ -2656,3 +2656,28 @@ body::before {
     visibility: hidden !important;
   }
 }
+
+/* =========================================================
+   창 가로 줄이기 — 메인 캔버스 양옆 빈 여백(30px씩) 없애고 창을 좁게
+   - 맨 아래에 두세요 / PC 전용
+   ========================================================= */
+:root {
+  --win-width: max(1150px, 50vw);   /* 창 너비 = 화면 너비의 50% (최소 1150px) */
+}
+
+@media (min-width: 621px) {
+  .page-main-wrap {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 1120px !important;
+  }
+  body.main-fixed .page-main-wrap {
+    min-width: 1120px !important;
+    margin-left: max(0px, calc(50% - 560px)) !important;
+  }
+  body.edit-on .page-main-wrap {
+    width: 1120px !important;
+    min-width: 1120px !important;
+    margin-left: max(0px, calc(50% - 560px)) !important;
+  }
+}
