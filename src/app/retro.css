@@ -2681,3 +2681,221 @@ body::before {
     margin-left: max(0px, calc(50% - 560px)) !important;
   }
 }
+
+/* =========================================================
+   ABOUT 페이지 = 프로필 카드 + 칸 나눈 레이아웃 (윈도우 98)
+   - About 편집 → HTML 모드에 about.html 내용을 붙인 뒤 이 블록을 맨 아래에 붙이세요
+   - 모든 규칙이 .abx 안에서만 작동해서 다른 페이지에는 영향 없음
+   ========================================================= */
+.abx {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--tb-ink);
+}
+.abx p {
+  margin: 0;
+}
+
+/* ---------- 칸 공통 = 튀어나온 흰 창 ---------- */
+.abx-card {
+  padding: 12px 14px;
+  background: #fff;
+  box-shadow: var(--u-bevel-up), 3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+/* 칸 제목 = 넓은 자간 + 점선 밑줄 + 남색 네모 */
+.abx-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px !important;
+  padding: 0 0 5px !important;
+  font-family: var(--r-font, monospace);
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--tb-navy) !important;
+  border-bottom: 1px dashed var(--tb-edge);
+}
+.abx-title::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--tb-navy);
+  box-shadow: 1px 1px 0 var(--tb-blue);
+}
+
+/* ---------- 위: 프로필 + 링크 ---------- */
+.abx-top {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 12px;
+}
+.abx-profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+/* 프로필 사진 = 오목한 액자 */
+.abx-avatar {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  padding: 4px;
+  background: var(--tb-win);
+  box-shadow: var(--u-field);
+}
+.abx-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: default !important;
+}
+.abx-info {
+  flex: 1;
+  min-width: 0;
+}
+.abx-name {
+  margin: 0 0 6px !important;
+  font-size: 20px !important;
+  color: var(--tb-ink) !important;
+}
+.abx-name small {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tb-edge);
+}
+/* 정보 줄 = 항목 이름 + 점선 밑줄 */
+.abx-facts {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.abx-facts li {
+  display: flex;
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px dotted #b8bfcc;
+}
+.abx-facts b {
+  flex-shrink: 0;
+  width: 46px;
+  font-family: var(--r-font, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--tb-navy);
+}
+
+/* 링크 = 회색 98 버튼 */
+.abx-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.abx-btn {
+  display: block;
+  padding: 5px 8px;
+  text-align: center;
+  font-family: var(--r-font, inherit);
+  color: var(--tb-ink) !important;
+  text-decoration: none !important;
+  background: var(--tb-win);
+  box-shadow: var(--u-bevel-up);
+}
+.abx-btn:hover {
+  color: #fff !important;
+  background: var(--tb-navy);
+}
+.abx-btn:active {
+  box-shadow: var(--u-bevel-dn);
+}
+
+/* ---------- 바로가기 줄 = 탭 버튼 ---------- */
+.abx-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.abx-tabs a {
+  padding: 6px;
+  text-align: center;
+  font-family: var(--r-font, monospace);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--tb-ink) !important;
+  text-decoration: none !important;
+  background: var(--tb-win);
+  box-shadow: var(--u-bevel-up);
+}
+.abx-tabs a:hover {
+  background: var(--tb-win)
+    conic-gradient(#fff 25%, var(--tb-win) 0 50%, #fff 0 75%, var(--tb-win) 0)
+    0 0 / 4px 4px;
+}
+.abx-tabs a:active {
+  box-shadow: var(--u-bevel-dn);
+}
+
+/* ---------- 아래: 왼쪽 좁은 칸 + 오른쪽 넓은 칸 ---------- */
+.abx-cols {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.abx-side,
+.abx-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* 크레딧 = 항목 이름 작게 위에 */
+.abx-credits ul {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.abx-credits li {
+  padding: 4px 0;
+  border-bottom: 1px dotted #b8bfcc;
+}
+.abx-credits li:last-child {
+  border-bottom: none;
+}
+.abx-credits b {
+  display: block;
+  font-family: var(--r-font, monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--tb-edge);
+}
+/* 스크롤 칸 = 오목한 칸 안에서만 스크롤 */
+.abx-scroll {
+  max-height: 110px;
+  overflow-y: auto;
+  padding: 6px 8px;
+  background: #fff;
+  box-shadow: var(--u-field);
+}
+
+/* ---------- 모바일 = 한 줄로 쌓기 ---------- */
+@media (max-width: 620px) {
+  .abx-top,
+  .abx-cols {
+    grid-template-columns: 1fr;
+  }
+  .abx-profile {
+    flex-direction: column;
+    text-align: center;
+  }
+  .abx-facts li {
+    text-align: left;
+  }
+  .abx-tabs {
+    grid-template-columns: 1fr;
+  }
+}
