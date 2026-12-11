@@ -2899,3 +2899,26 @@ body::before {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   모바일 HOME = 튀어나온 98 버튼
+   - 맨 아래에 두세요 / PC는 그대로 (메뉴 막대 글자)
+   ========================================================= */
+@media (max-width: 620px) {
+  .topbar .brand {
+    margin-left: 8px !important;
+    padding: 5px 12px 5px 12px !important;
+    border: none !important;
+    color: var(--tb-ink) !important;
+    background: var(--tb-win) 10px 50% / 14px 14px no-repeat !important;
+    box-shadow: var(--u-bevel-up) !important;
+    image-rendering: pixelated;
+  }
+  /* 누르는 동안 = 쏙 들어간 버튼 (글자·아이콘 1px 이동) */
+  .topbar .brand:active {
+    color: var(--tb-ink) !important;
+    padding: 6px 11px 4px 13px !important;
+    background: var(--tb-win) 11px calc(50% + 1px) / 14px 14px no-repeat !important;
+    box-shadow: var(--u-bevel-dn) !important;
+  }
+}
