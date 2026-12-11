@@ -301,7 +301,7 @@ export function TopBar() {
           </div>
         </div>
       ) : (
-        <button className="login-link" onClick={() => nav('/login')}>로그인</button>
+        <button className="login-link" onClick={() => nav('/login')}>관리자</button>
       )}
            {/* 제목줄 오른쪽 _ □ × — 최소화 · 최대화 · 닫기 (작업 표시줄 창 버튼으로 다시 띄움) */}
       <div className="win-ctl">
