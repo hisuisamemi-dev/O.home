@@ -3743,3 +3743,96 @@ body::before {
 .widget h4 .more { margin-left: auto !important; }
 .widget h4:has(.more)::after { margin-left: 8px !important; }
 
+/* =========================================================
+   파랑 도트 스킨 수정 ② (12/11)
+   - 제목줄 반짝이 = 불규칙하게 흩뿌린 모양으로
+   - 갤러리 플로피 디스크 = 파랑 도트 스킨과 깔맞춤 (디더 + 반짝이 + 남색 외곽선)
+   - retro.css 맨 아래 (수정 ① 블록보다 아래)에 붙이세요
+   ========================================================= */
+:root {
+  --px-spark-t: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 36' preserveAspectRatio='xMinYMin slice' shape-rendering='crispEdges'%3E%3Crect x='8' y='24' width='1' height='1' fill='%23ffffff'/%3E%3Cpath d='M34 7h2v10h-2zM30 11h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='52' y='27' width='2' height='2' fill='%238fd8ff'/%3E%3Cpath d='M97 18h1v3h-1zM96 19h3v1h-3z' fill='%23cfe9ff'/%3E%3Cpath d='M148 10h2v16h-2zM141 17h16v2h-16zM147 14h4v6h-4zM145 16h8v4h-8z' fill='%23fff8e6'/%3E%3Crect x='171' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='176' y='30' width='1' height='1' fill='%238fd8ff'/%3E%3Crect x='236' y='13' width='2' height='2' fill='%23ffffff'/%3E%3Cpath d='M259 25h1v3h-1zM258 26h3v1h-3z' fill='%238fd8ff'/%3E%3Crect x='301' y='9' width='1' height='1' fill='%23ffffff'/%3E%3Cpath d='M338 19h2v10h-2zM334 23h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='353' y='32' width='1' height='1' fill='%23cfe9ff'/%3E%3Cpath d='M372 6h1v3h-1zM371 7h3v1h-3z' fill='%23ffffff'/%3E%3Crect x='447' y='18' width='2' height='2' fill='%238fd8ff'/%3E%3Cpath d='M512 5h2v16h-2zM505 12h16v2h-16zM511 9h4v6h-4zM509 11h8v4h-8z' fill='%23fff8e6'/%3E%3Cpath d='M531 28h1v3h-1zM530 29h3v1h-3z' fill='%23ffffff'/%3E%3Crect x='549' y='22' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='607' y='8' width='1' height='1' fill='%238fd8ff'/%3E%3Cpath d='M668 22h2v10h-2zM664 26h10v2h-10z' fill='%23cfe9ff'/%3E%3Crect x='691' y='10' width='2' height='2' fill='%23ffffff'/%3E%3Cpath d='M745 16h1v3h-1zM744 17h3v1h-3z' fill='%23ffffff'/%3E%3Crect x='781' y='30' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='812' y='6' width='1' height='1' fill='%238fd8ff'/%3E%3Cpath d='M866 16h2v16h-2zM859 23h16v2h-16zM865 20h4v6h-4zM863 22h8v4h-8z' fill='%23ffffff'/%3E%3Crect x='889' y='9' width='2' height='2' fill='%23fff8e6'/%3E%3Cpath d='M951 13h1v3h-1zM950 14h3v1h-3z' fill='%238fd8ff'/%3E%3Crect x='974' y='28' width='1' height='1' fill='%23ffffff'/%3E%3Cpath d='M1032 6h2v10h-2zM1028 10h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='1049' y='24' width='1' height='1' fill='%238fd8ff'/%3E%3Crect x='1101' y='31' width='2' height='2' fill='%23ffffff'/%3E%3Cpath d='M1158 7h1v3h-1zM1157 8h3v1h-3z' fill='%23ffffff'/%3E%3Cpath d='M1213 13h2v16h-2zM1206 20h16v2h-16zM1212 17h4v6h-4zM1210 19h8v4h-8z' fill='%23fff8e6'/%3E%3Crect x='1236' y='7' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1290' y='27' width='1' height='1' fill='%238fd8ff'/%3E%3Cpath d='M1347 11h2v10h-2zM1343 15h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='1380' y='29' width='2' height='2' fill='%23cfe9ff'/%3E%3C/svg%3E");
+  --px-spark-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='26' shape-rendering='crispEdges'%3E%3Crect x='6' y='18' width='1' height='1' fill='%238fd8ff'/%3E%3Cpath d='M23 7h1v3h-1zM22 8h3v1h-3z' fill='%23ffffff'/%3E%3Cpath d='M52 8h2v10h-2zM48 12h10v2h-10z' fill='%23fff8e6'/%3E%3Crect x='71' y='20' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='96' y='6' width='1' height='1' fill='%238fd8ff'/%3E%3Cpath d='M118 16h1v3h-1zM117 17h3v1h-3z' fill='%23cfe9ff'/%3E%3C/svg%3E");
+  --px-spark-f1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='30' shape-rendering='crispEdges'%3E%3Cpath d='M12 6h2v16h-2zM5 13h16v2h-16zM11 10h4v6h-4zM9 12h8v4h-8z' fill='%23fff8e6'/%3E%3Crect x='30' y='5' width='2' height='2' fill='%23ffffff'/%3E%3Cpath d='M38 21h1v3h-1zM37 22h3v1h-3z' fill='%238fd8ff'/%3E%3Crect x='4' y='26' width='1' height='1' fill='%23ffffff'/%3E%3C/svg%3E");
+  --px-spark-f2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' shape-rendering='crispEdges'%3E%3Cpath d='M28 5h2v10h-2zM24 9h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='14' y='18' width='1' height='1' fill='%238fd8ff'/%3E%3Cpath d='M6 5h1v3h-1zM5 6h3v1h-3z' fill='%23cfe9ff'/%3E%3Crect x='36' y='20' width='2' height='2' fill='%23ffffff'/%3E%3C/svg%3E");
+  --px-fd-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Crect x='28' y='16' width='2' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='28' y='17' width='2' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='28' y='18' width='4' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='28' y='19' width='4' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='28' y='20' width='4' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='28' y='21' width='4' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='26' y='22' width='6' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='26' y='23' width='6' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='26' y='24' width='6' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='26' y='25' width='6' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='22' y='26' width='8' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='22' y='27' width='8' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='6' y='28' width='24' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='6' y='29' width='24' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='8' y='30' width='18' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='8' y='31' width='18' height='1' fill='rgba%2831,63,138,0.28%29'/%3E%3Crect x='6' y='0' width='8' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='1' width='8' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='2' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='12' y='2' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='3' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='12' y='3' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='4' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='4' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='5' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='5' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='6' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='16' y='6' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='7' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='16' y='7' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='8' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='18' y='8' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='9' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='18' y='9' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='10' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='20' y='10' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='11' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='20' y='11' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='12' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='22' y='12' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='13' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='22' y='13' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='14' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='14' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='15' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='15' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='16' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='26' y='16' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='17' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='26' y='17' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='18' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='26' y='18' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='19' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='26' y='19' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='20' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='20' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='21' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='21' width='4' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='22' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='22' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='23' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='23' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='24' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='20' y='24' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='25' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='20' y='25' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='26' width='16' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='27' width='16' height='1' fill='%231f3f8a'/%3E%3C/svg%3E");
+}
+
+/* ---------- 제목줄 반짝이 (글자 뒤 ~ 오른쪽 버튼 앞까지만) ---------- */
+@media (min-width: 621px) {
+  .topbar::before {
+    background:
+      var(--px-spark-t) 230px 0 / calc(100% - 370px) 36px no-repeat,
+      var(--px-dither),
+      var(--px-frame) !important;
+  }
+}
+
+/* ---------- 플로피 디스크 ---------- */
+:root {
+  --fd-body: var(--px-frame);
+}
+.g3 .g-item,
+.g3 .g-item.panel {
+  border: 0 solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--px-fd-img) 18 22 12 8 / 18px 22px 12px 8px / 0 4px 4px 0 stretch !important;
+  background:
+    var(--px-spark-f1) left 4px top 4px / 46px 30px no-repeat,
+    var(--px-spark-f2) right 8px bottom 0 / 40px 24px no-repeat,
+    var(--px-dither),
+    var(--px-frame) !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  image-rendering: pixelated;
+  /* 계단 모서리 + 오른쪽 위 깎인 모서리 + 그림자까지 한 번에 */
+  clip-path: polygon(
+    0 6px, 2px 6px, 2px 2px, 6px 2px, 6px 0,
+    calc(100% - 16px) 0, calc(100% - 14px) 0, calc(100% - 14px) 2px, calc(100% - 12px) 2px,
+    calc(100% - 12px) 4px, calc(100% - 10px) 4px, calc(100% - 10px) 6px, calc(100% - 8px) 6px,
+    calc(100% - 8px) 8px, calc(100% - 6px) 8px, calc(100% - 6px) 10px, calc(100% - 4px) 10px,
+    calc(100% - 4px) 12px, calc(100% - 2px) 12px, calc(100% - 2px) 14px, 100% 14px,
+    100% 16px, calc(100% + 2px) 16px, calc(100% + 2px) 18px, calc(100% + 4px) 18px,
+    calc(100% + 4px) calc(100% - 2px), calc(100% + 2px) calc(100% - 2px), calc(100% + 2px) calc(100% + 2px),
+    calc(100% - 2px) calc(100% + 2px), calc(100% - 2px) calc(100% + 4px),
+    10px calc(100% + 4px), 10px calc(100% + 2px), 6px calc(100% + 2px), 6px calc(100% - 2px),
+    2px calc(100% - 2px), 2px calc(100% - 6px), 0 calc(100% - 6px)
+  ) !important;
+}
+
+/* 위쪽 셔터 = 연한 칩 + 남색 외곽선, 구멍 = 남색 (반짝 한 점) */
+.g3 .g-item::before {
+  top: 2px !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(var(--px-hi), var(--px-hi)) calc(64% - 1px) 7px / 3px 3px no-repeat,
+    linear-gradient(var(--px-edge), var(--px-edge)) 64% 5px / 16% 17px no-repeat,
+    linear-gradient(var(--px-line), var(--px-line)) 0 100% / 100% 4px no-repeat,
+    var(--px-chip) !important;
+  box-shadow: inset 0 0 0 2px var(--px-edge) !important;
+}
+
+/* 라벨 = 흰 종이 + 맨 위 하늘색 띠, 그림 = 남색 테두리 */
+.g3 .g-item .thumb {
+  border-radius: 0 !important;
+  background:
+    linear-gradient(var(--px-hi), var(--px-hi)) 0 0 / 100% 4px no-repeat,
+    var(--px-paper) !important;
+  box-shadow: inset 2px 0 0 var(--px-edge), inset -2px 0 0 var(--px-edge), inset 0 2px 0 var(--px-edge);
+}
+.g3 .g-item .thumb > div {
+  box-shadow: none !important;
+  outline: 2px solid var(--px-edge);   /* 그림 위에 남색 테두리 */
+  outline-offset: -2px;
+}
+.g3 .g-item .info {
+  border-radius: 0 !important;
+  background: var(--px-paper) !important;
+  box-shadow: inset 2px 0 0 var(--px-edge), inset -2px 0 0 var(--px-edge), inset 0 -2px 0 var(--px-edge);
+}
+.g3 .g-item .info b {
+  color: var(--px-ink) !important;
+  border-bottom: 2px dashed var(--px-line) !important;
+}
+.g3 .g-item .info small {
+  color: var(--px-mute) !important;
+}
