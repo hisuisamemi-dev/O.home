@@ -3267,3 +3267,94 @@ body.bgm-off .wmp {
     display: none !important;
   }
 }
+
+/* =========================================================
+   파랑 픽셀 스킨 (1·2·3단계 한 번에)
+   1) 테두리 검정 → 남색 톤   2) 제목줄 = 디더 + 도트 반짝이 + 하늘색 선
+   3) 위젯 계단 모서리 · 이름표 칩 · 슬라이더 손잡이
+   - 맨 아래에 두세요 (다른 블록을 덮어씁니다)
+   ========================================================= */
+:root {
+  --pix-deep: #1f3f8a;      /* 진한 테두리 (원래 검정) */
+  --pix-hi: #e6f2f8;        /* 밝은 테두리 안쪽 선 */
+  --pix-accent: #8fd8ff;    /* 제목줄 아래 하늘색 선 */
+  --pix-chip: #e3f1f8;      /* 이름표 칩 바탕 */
+  --pix-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='20' shape-rendering='crispEdges'%3E%3Crect x='202' y='3' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='202' y='5' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='200' y='7' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='202' y='7' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='204' y='7' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='196' y='9' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='198' y='9' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='200' y='9' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='202' y='9' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='204' y='9' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='206' y='9' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='208' y='9' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='200' y='11' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='202' y='11' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='204' y='11' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='202' y='13' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='202' y='15' width='2' height='2' fill='%23fff7d6'/%3E%3Crect x='170' y='10' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='168' y='12' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='170' y='12' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='172' y='12' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='170' y='14' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='238' y='2' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='236' y='4' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='238' y='4' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='240' y='4' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='238' y='6' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='182' y='4' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='222' y='15' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='250' y='12' width='2' height='2' fill='%23fff7d6'/%3E%3C/svg%3E");
+
+  /* 1) 입체 테두리 — 검정 대신 남색 */
+  --u-bevel-up:
+    inset -1px -1px 0 var(--pix-deep),
+    inset 1px 1px 0 #ffffff,
+    inset -2px -2px 0 var(--tb-edge),
+    inset 2px 2px 0 var(--pix-hi);
+  --u-bevel-dn:
+    inset 1px 1px 0 var(--pix-deep),
+    inset -1px -1px 0 #ffffff,
+    inset 2px 2px 0 var(--tb-edge),
+    inset -2px -2px 0 var(--pix-hi);
+  --u-field:
+    inset 1px 1px 0 var(--tb-edge),
+    inset -1px -1px 0 #ffffff,
+    inset 2px 2px 0 var(--pix-deep),
+    inset -2px -2px 0 var(--pix-hi);
+}
+
+/* ---------- 2) 제목줄 = 체크무늬 디더 + 도트 반짝이 + 하늘색 선 ---------- */
+.topbar::before,
+.widget h4,
+.login-box h3,
+.mng-box > h3,
+.dy-cal .hd,
+.k-cal .hd,
+.wmp-title,
+.wmp-list .h {
+  background:
+    var(--pix-sparkle) 0 50% / 260px 20px repeat-x,
+    conic-gradient(rgba(255, 255, 255, 0.09) 25%, transparent 0 50%, rgba(255, 255, 255, 0.09) 0 75%, transparent 0) 0 0 / 4px 4px,
+    linear-gradient(90deg, var(--tb-navy), var(--tb-blue)) !important;
+  box-shadow: inset 0 -2px 0 var(--pix-accent) !important;
+  text-shadow: 1px 1px 0 var(--pix-deep) !important;
+  image-rendering: pixelated;
+}
+/* 메인 창 제목줄은 하늘색 선만큼 살짝 높게 */
+.topbar::before {
+  height: 22px !important;
+  line-height: 20px !important;
+}
+
+/* ---------- 3) 위젯 · 로그인 창 = 픽셀 계단 모서리 (그림자 포함) ---------- */
+.widget,
+.login-box {
+  --pix-sh: 3px;
+  clip-path: polygon(
+    0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px,
+    calc(100% + var(--pix-sh)) 4px,
+    calc(100% + var(--pix-sh)) calc(100% + var(--pix-sh)),
+    var(--pix-sh) calc(100% + var(--pix-sh)),
+    var(--pix-sh) 100%,
+    4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
+/* ---------- 3) 이름표 칩 (LATEST 분류) = 연한 칩 ---------- */
+.latest-list .ll-tag {
+  padding: 0 7px !important;
+  font-weight: 700;
+  color: var(--pix-deep) !important;
+  background: var(--pix-chip) !important;
+  box-shadow: none !important;
+}
+.latest-list li:hover .ll-tag {
+  background: #fff !important;
+}
+
+/* ---------- 3) 슬라이더 손잡이 = 남색 블록 (음악 플레이어) ---------- */
+.wmp-seek i,
+.wmp-vol i {
+  background: var(--tb-edge) !important;
+  box-shadow: inset 2px 2px 0 #8fb5e8, inset -2px -2px 0 var(--pix-deep) !important;
+}
+.wmp-vol {
+  background: linear-gradient(#5f9be0, #5f9be0) 0 6px / 100% 4px no-repeat !important;
+}
