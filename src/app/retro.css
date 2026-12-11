@@ -3836,3 +3836,187 @@ body::before {
 .g3 .g-item .info small {
   color: var(--px-mute) !important;
 }
+
+/* =========================================================
+   파랑 도트 스킨 수정 ③ (12/11)
+   - 메인 창 제목줄 _ □ × = 작고 각진 버튼 (색은 그대로)
+   - BGM LIST = 음악 플레이어 위에 살짝 띄운 작은 픽셀 창
+   - retro.css 맨 아래 (수정 ② 블록보다 아래)에 붙이세요
+   ========================================================= */
+
+/* ---------- 제목줄 _ □ × ---------- */
+@media (min-width: 621px) {
+  .topbar .win-ctl {
+    top: 7px !important;
+    right: 6px !important;
+    gap: 0 !important;
+  }
+  .topbar .win-ctl button {
+    width: 26px !important;
+    height: 22px !important;
+    margin: 0 0 0 2px !important;
+    background-color: var(--px-chip) !important;
+    background-repeat: no-repeat !important;
+    box-shadow: inset 0 0 0 2px var(--px-edge), inset -4px -4px 0 var(--px-line), inset 4px 4px 0 #fff !important;
+  }
+  .topbar .win-ctl .wc-min { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M1 6h8v2H1z' fill='%231f3f8a'/%3E%3C/svg%3E") !important; background-position: 50% 50% !important; }
+  .topbar .win-ctl .wc-max { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h10v2H0zM0 2h1v6H0zM9 2h1v6H9zM0 7h10v1H0zM4 4h2v2H4z' fill='%231f3f8a'/%3E%3C/svg%3E") !important; background-position: 50% 50% !important; }
+  .topbar .win-ctl .wc-cls { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1H1zM7 0h2v1H7zM2 1h2v1H2zM6 1h2v1H6zM3 2h4v1H3zM4 3h2v1H4zM3 4h4v1H3zM2 5h2v1H2zM6 5h2v1H6zM1 6h2v1H1zM7 6h2v1H7z' fill='%231f3f8a'/%3E%3C/svg%3E") !important; background-position: 50% 50% !important; }
+  .topbar .win-ctl .wc-min:active,
+  .topbar .win-ctl .wc-max:active,
+  .topbar .win-ctl .wc-cls:active {
+    background-position: calc(50% + 1px) calc(50% + 1px) !important;
+    box-shadow: inset 0 0 0 2px var(--px-edge), inset 4px 4px 0 var(--px-line) !important;
+  }
+  /* 버튼이 작아진 만큼 반짝이 자리도 넓게 */
+  .topbar::before {
+    padding-right: 110px !important;
+    background:
+      var(--px-spark-t) 230px 0 / calc(100% - 340px) 36px no-repeat,
+      var(--px-dither),
+      var(--px-frame) !important;
+  }
+}
+
+/* 음악 플레이어 제목줄 반짝이 = 글자랑 안 겹치게 오른쪽으로 */
+.wmp .wmp-title {
+  background:
+    var(--px-spark-f2) right 62px top 1px / 40px 24px no-repeat,
+    var(--px-dither),
+    var(--px-frame) !important;
+}
+
+/* ---------- BGM LIST = 플레이어 위에 뜬 작은 창 ---------- */
+.wmp-list {
+  right: -8px !important;                   /* 플레이어 바깥 테두리에 맞춤 */
+  bottom: calc(100% + 18px) !important;     /* 플레이어 위로 살짝 띄우기 */
+  min-width: 240px;
+  padding: 0 0 6px !important;
+  color: var(--px-ink) !important;
+  border: 8px solid transparent !important;
+  border-image: var(--px-wid-img) 8 12 12 8 / 8px 12px 12px 8px / 0 4px 4px 0 stretch !important;
+  background: var(--px-paper) !important;
+  background-clip: padding-box !important;
+  box-shadow: inset 0 0 0 2px var(--px-edge) !important;
+}
+.wmp.wmp-left .wmp-list {
+  right: auto !important;
+  left: -8px !important;
+}
+/* 제목줄 = 위젯과 같은 디더 + 반짝이 (스크롤해도 위에 고정) */
+.wmp-list .h {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 26px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  margin: 0 0 12px !important;
+  padding: 0 8px !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  text-shadow: 2px 2px 0 var(--px-edge) !important;
+  background:
+    var(--px-spark-s) 70% 0 / 130px 26px no-repeat,
+    var(--px-dither),
+    var(--px-frame) !important;
+  box-shadow: 0 2px 0 var(--px-hi), 0 6px 0 var(--px-frame), 0 8px 0 var(--px-edge) !important;
+  image-rendering: pixelated;
+}
+/* 곡 목록 = 점선 줄 · 마우스 올리면 연하늘 · 지금 곡은 파란 칸 */
+.wmp-list .it {
+  margin: 0 8px;
+  padding: 6px 8px !important;
+  color: var(--px-ink) !important;
+  border-bottom: 2px dashed var(--px-line);
+}
+.wmp-list .it:last-child {
+  border-bottom: none;
+}
+.wmp-list .it small {
+  color: var(--px-mute) !important;
+}
+.wmp-list .it:hover {
+  color: var(--px-ink) !important;
+  background: var(--px-chip) !important;
+}
+.wmp-list .it:hover small {
+  color: var(--px-mute) !important;
+}
+.wmp-list .it.on,
+.wmp-list .it.on:hover {
+  color: #fff !important;
+  background: var(--px-frame) !important;
+  border-bottom-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--px-edge), inset 0 -4px 0 var(--px-edge);
+}
+.wmp-list .it.on small {
+  color: #e3f1f8 !important;
+}
+
+/* =========================================================
+   파랑 도트 스킨 수정 ④ (12/11)
+   - 반짝이 = 같은 모양(십자 + 점)만, 배치만 살짝 불규칙하게
+   - 제목줄 □ 버튼 = 안에 아무것도 없는 기본 네모
+   - 플로피 디스크 셔터 구멍의 하늘색 점 지우기
+   - retro.css 맨 아래 (수정 ③ 블록보다 아래)에 붙이세요
+   ========================================================= */
+:root {
+  --px-spark-t: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 36' preserveAspectRatio='xMinYMin slice' shape-rendering='crispEdges'%3E%3Cpath d='M14 16h2v10h-2zM10 20h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M128 9h2v10h-2zM124 13h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M262 18h2v10h-2zM258 22h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M371 11h2v10h-2zM367 15h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M497 20h2v10h-2zM493 24h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M618 8h2v10h-2zM614 12h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M736 15h2v10h-2zM732 19h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M869 19h2v10h-2zM865 23h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M981 10h2v10h-2zM977 14h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M1109 17h2v10h-2zM1105 21h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M1226 12h2v10h-2zM1222 16h10v2h-10z' fill='%23ffffff'/%3E%3Cpath d='M1342 18h2v10h-2zM1338 22h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='62' y='9' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='81' y='27' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='190' y='27' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='214' y='8' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='318' y='25' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='433' y='10' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='452' y='28' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='560' y='26' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='679' y='8' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='803' y='11' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='822' y='29' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='925' y='27' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='1047' y='9' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='1168' y='28' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='1290' y='10' width='2' height='2' fill='%23cfe9ff'/%3E%3C/svg%3E");
+  --px-spark-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='26' shape-rendering='crispEdges'%3E%3Crect x='8' y='17' width='2' height='2' fill='%23cfe9ff'/%3E%3Cpath d='M40 7h2v10h-2zM36 11h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='72' y='6' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='96' y='18' width='2' height='2' fill='%23cfe9ff'/%3E%3C/svg%3E");
+  --px-spark-f1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26' shape-rendering='crispEdges'%3E%3Cpath d='M10 8h2v10h-2zM6 12h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='26' y='5' width='2' height='2' fill='%23cfe9ff'/%3E%3Crect x='32' y='20' width='2' height='2' fill='%23ffffff'/%3E%3C/svg%3E");
+  --px-spark-f2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' shape-rendering='crispEdges'%3E%3Crect x='4' y='6' width='2' height='2' fill='%23ffffff'/%3E%3Cpath d='M24 6h2v10h-2zM20 10h10v2h-10z' fill='%23ffffff'/%3E%3Crect x='12' y='17' width='2' height='2' fill='%23cfe9ff'/%3E%3C/svg%3E");
+}
+
+/* 위젯 · BGM LIST 제목줄 반짝이 크기 맞추기 */
+.widget h4,
+.login-box h3 {
+  background:
+    var(--px-spark-s) 64% 0 / 110px 26px no-repeat,
+    var(--px-dither),
+    var(--px-frame) !important;
+}
+.wmp-list .h {
+  background:
+    var(--px-spark-s) 70% 0 / 110px 26px no-repeat,
+    var(--px-dither),
+    var(--px-frame) !important;
+}
+.wmp .wmp-title {
+  background:
+    var(--px-spark-f2) right 62px top 2px / 36px 22px no-repeat,
+    var(--px-dither),
+    var(--px-frame) !important;
+}
+
+/* 플로피 디스크 몸통 반짝이 크기 맞추기 */
+.g3 .g-item,
+.g3 .g-item.panel {
+  background:
+    var(--px-spark-f1) left 4px top 4px / 40px 26px no-repeat,
+    var(--px-spark-f2) right 8px bottom 0 / 36px 22px no-repeat,
+    var(--px-dither),
+    var(--px-frame) !important;
+}
+
+/* 셔터 구멍 = 남색만 (하늘색 점 없음) */
+.g3 .g-item::before {
+  background:
+    linear-gradient(var(--px-edge), var(--px-edge)) 64% 5px / 16% 17px no-repeat,
+    linear-gradient(var(--px-line), var(--px-line)) 0 100% / 100% 4px no-repeat,
+    var(--px-chip) !important;
+}
+@media (max-width: 620px) {
+  .g3 .g-item::before {
+    background:
+      linear-gradient(var(--px-edge), var(--px-edge)) 64% 3px / 16% 11px no-repeat,
+      linear-gradient(var(--px-line), var(--px-line)) 0 100% / 100% 3px no-repeat,
+      var(--px-chip) !important;
+  }
+}
+
+/* 제목줄 □ = 기본 네모 */
+@media (min-width: 621px) {
+  .topbar .win-ctl .wc-max { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h10v2H0zM0 2h1v6H0zM9 2h1v6H9zM0 7h10v1H0z' fill='%231f3f8a'/%3E%3C/svg%3E") !important; }
+}
