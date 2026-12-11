@@ -4549,3 +4549,62 @@ body.win-max .topbar .win-ctl .wc-max {
   }
 }
 
+/* =========================================================
+   파랑 도트 스킨 수정 ⑫ (12/11) — 모바일 보정
+   - 화면 오른쪽이 잘리던 것 고치기
+     (긴 글 제목 한 줄이 칸 너비를 밀어내던 문제 → 칸이 화면 폭을 넘지 않게)
+   - 작업 표시줄 Music 버튼으로 음악 플레이어 숨기기 · 보이기
+   - 플레이어가 떠 있을 때는 본문 맨 아래까지 스크롤해서 볼 수 있게 여백
+   - retro.css 맨 아래 (수정 ⑪ 블록보다 아래)에 붙이세요
+   ========================================================= */
+@media (max-width: 620px) {
+  /* 창 바깥 여백을 조금 줄여서 본문 칸을 넓게 */
+  body {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+  body.win-max {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 한 줄로 바뀌는 칸들 = 내용이 길어도 화면 폭을 넘지 않게 */
+  .dy-layout,
+  .thr-layout,
+  .cm-grid,
+  .dt-grid,
+  .setup-2,
+  .abx-cols {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .g5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .dy-layout > *,
+  .thr-layout > *,
+  .cm-grid > *,
+  .dt-grid > *,
+  .abx-cols > *,
+  .g3 > *,
+  .g5 > *,
+  #appMain .page {
+    min-width: 0 !important;
+  }
+  #appMain .page {
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Music 버튼으로 숨긴 플레이어 = 정말 숨기기 */
+  body.bgm-off .wmp {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  /* 플레이어가 떠 있는 동안 = 본문 아래에 플레이어 높이만큼 여백 */
+  body:not(.bgm-off) #appMain {
+    padding-bottom: 170px !important;
+  }
+}
