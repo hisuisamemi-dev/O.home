@@ -3251,3 +3251,19 @@ body.bgm-off .wmp {
     pointer-events: auto;
   }
 }
+
+/* =========================================================
+   작업 표시줄 정리 — Start 버튼 · 방문자 사람 아이콘 숨기기
+   ========================================================= */
+@media (min-width: 621px) {
+  /* Start 버튼 + 시작 메뉴 + 그 옆 구분선 */
+  .taskbar .tb-start,
+  .taskbar .tb-menu,
+  .taskbar .tb-sep {
+    display: none !important;
+  }
+  /* 방문자 수 앞 사람 아이콘 */
+  .taskbar .tb-visit i {
+    display: none !important;
+  }
+}
