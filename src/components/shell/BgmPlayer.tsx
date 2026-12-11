@@ -318,13 +318,12 @@ export function BgmPlayer() {
         <div ref={holderRef} />
       </div>
 
-      {/* 제목줄 — _ 숨기기(음악 계속) · □ (장식) · × 끄기(정지 + 숨김) */}
+      {/* 제목줄 — _ 숨기기(음악 계속) · × 끄기(정지 + 숨김) */}
       <div className="wmp-title">
         <i className="wmp-ico" aria-hidden="true" />
         <span>NOW PLAYING</span>
         <div className="wmp-ctl">
           <button className="wc-min" aria-label="숨기기" data-tip="숨기기 (음악 계속)" onClick={minWin} />
-          <button className="wc-max" aria-label="최대화" tabIndex={-1} />
           <button className="wc-cls" aria-label="끄기" data-tip="끄기" onClick={closeWin} />
         </div>
       </div>
@@ -347,6 +346,7 @@ export function BgmPlayer() {
         {/* 진행 막대 + 시간 */}
         <div className="wmp-seekrow">
           <div className="wmp-seek" ref={seekRef} onPointerDown={onSeekDrag}>
+            <b style={{ width: `${pos.dur ? Math.min(100, (pos.cur / pos.dur) * 100) : 0}%` }} />
             <i style={{ left: `${pos.dur ? Math.min(100, (pos.cur / pos.dur) * 100) : 0}%` }} />
           </div>
           <span className="wmp-time">{mmss(pos.cur)}</span>
