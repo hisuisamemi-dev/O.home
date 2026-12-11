@@ -4088,3 +4088,15 @@ body::before {
     image-rendering: pixelated;
   }
 }
+
+/* =========================================================
+   파랑 도트 스킨 수정 ⑦ (12/11)
+   - 작업 표시줄 shark-empire.exe 아이콘 = 도트 물고기
+   - retro.css 맨 아래 (수정 ⑥ 블록보다 아래)에 붙이세요
+   ========================================================= */
+@media (min-width: 621px) {
+  .taskbar .tb-task:not(.tb-music) i {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='8' y='3' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='8' y='4' width='2' height='1' fill='%233d6fd1'/%3E%3Crect x='10' y='4' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='5' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='7' y='5' width='5' height='1' fill='%233d6fd1'/%3E%3Crect x='12' y='5' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%233d6fd1'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='6' width='8' height='1' fill='%233d6fd1'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='1' y='7' width='2' height='1' fill='%233d6fd1'/%3E%3Crect x='3' y='7' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='7' width='7' height='1' fill='%233d6fd1'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%233d6fd1'/%3E%3Crect x='15' y='7' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='1' y='8' width='14' height='1' fill='%233d6fd1'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='1' y='9' width='2' height='1' fill='%233d6fd1'/%3E%3Crect x='3' y='9' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='9' width='9' height='1' fill='%238fd8ff'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%233d6fd1'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='10' width='7' height='1' fill='%238fd8ff'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='11' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='7' y='11' width='5' height='1' fill='%238fd8ff'/%3E%3Crect x='12' y='11' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='7' y='12' width='5' height='1' fill='%231f3f8a'/%3E%3C/svg%3E") !important;
+    image-rendering: pixelated;
+  }
+}
