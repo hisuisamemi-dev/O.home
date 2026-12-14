@@ -4882,3 +4882,16 @@ body.win-max .topbar .win-ctl .wc-max { background-image: url("data:image/svg+xm
     margin: 0 !important;
   }
 }
+
+/* ===== ㉑ 빈 창 위젯 (BLANK) — 제목만 있는 빈 창 ===== */
+.blank-w {
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+}
+.wgt.sized > .blank-w { height: 100%; }
+.blank-w > h4 { flex: none; }
+.blank-w .bk-body {
+  flex: 1 1 auto;
+  min-height: 60px;
+}
