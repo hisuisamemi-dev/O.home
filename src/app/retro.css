@@ -4895,3 +4895,311 @@ body.win-max .topbar .win-ctl .wc-max { background-image: url("data:image/svg+xm
   flex: 1 1 auto;
   min-height: 60px;
 }
+
+/* =========================================================
+   파랑 도트 스킨 수정 ㉒ (12/16) — 갤러리 = 혈액팩 진열장
+   - 그림 보기(▦): 디스켓 → 걸이 봉에 매달린 파란 혈액팩
+     (그림 = 팩 안 액체 · 라벨 스티커 = 제목/날짜 · 아래 포트·튜브)
+   - 관계도(RELATIONS) 카드도 같은 혈액팩
+   - 리스트 보기(☰): 줄마다 혈액팩 라벨 스티커 모양
+   - 마우스를 올리면 팩 안에 기포가 떠요
+   - retro.css 맨 아래 (㉑ 블록보다 아래)에 붙이세요
+   ========================================================= */
+:root {
+  --bp-body: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' shape-rendering='crispEdges'%3E%3Crect x='12' y='0' width='28' height='1' fill='%231f3f8a'/%3E%3Crect x='12' y='1' width='28' height='1' fill='%231f3f8a'/%3E%3Crect x='40' y='1' width='1' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='12' y='2' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='2' width='24' height='1' fill='%23ffffff'/%3E%3Crect x='38' y='2' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='40' y='2' width='2' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='12' y='3' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='3' width='24' height='1' fill='%23ffffff'/%3E%3Crect x='38' y='3' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='40' y='3' width='3' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='4' width='10' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='4' width='24' height='1' fill='%23ffffff'/%3E%3Crect x='38' y='4' width='10' height='1' fill='%231f3f8a'/%3E%3Crect x='4' y='5' width='10' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='5' width='21' height='1' fill='%23e8f4ff'/%3E%3Crect x='35' y='5' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='38' y='5' width='10' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='5' width='1' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='6' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='6' width='8' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='6' width='24' height='1' fill='%23e8f4ff'/%3E%3Crect x='38' y='6' width='8' height='1' fill='%23ffffff'/%3E%3Crect x='46' y='6' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='6' width='2' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='7' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='7' width='8' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='7' width='24' height='1' fill='%23e8f4ff'/%3E%3Crect x='38' y='7' width='8' height='1' fill='%23ffffff'/%3E%3Crect x='46' y='7' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='7' width='3' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='8' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='8' width='8' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='8' width='2' height='1' fill='%23e8f4ff'/%3E%3Crect x='16' y='8' width='6' height='1' fill='%23a9c8ea'/%3E%3Crect x='22' y='8' width='4' height='1' fill='%23e8f4ff'/%3E%3Crect x='26' y='8' width='6' height='1' fill='%23a9c8ea'/%3E%3Crect x='32' y='8' width='4' height='1' fill='%23e8f4ff'/%3E%3Crect x='36' y='8' width='2' height='1' fill='%23a9c8ea'/%3E%3Crect x='38' y='8' width='8' height='1' fill='%23ffffff'/%3E%3Crect x='46' y='8' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='8' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='9' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='9' width='6' height='1' fill='%23a9c8ea'/%3E%3Crect x='12' y='9' width='4' height='1' fill='%23e8f4ff'/%3E%3Crect x='16' y='9' width='6' height='1' fill='%23a9c8ea'/%3E%3Crect x='22' y='9' width='4' height='1' fill='%23e8f4ff'/%3E%3Crect x='26' y='9' width='6' height='1' fill='%23a9c8ea'/%3E%3Crect x='32' y='9' width='4' height='1' fill='%23e8f4ff'/%3E%3Crect x='36' y='9' width='6' height='1' fill='%23a9c8ea'/%3E%3Crect x='42' y='9' width='1' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='9' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='9' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='9' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='10' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='10' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='10' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='10' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='10' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='11' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='11' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='11' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='11' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='11' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='12' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='12' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='12' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='12' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='13' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='13' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='13' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='13' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='13' width='1' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='14' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='14' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='6' y='14' width='40' height='1' fill='%23e8f4ff'/%3E%3Crect x='46' y='14' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='50' y='14' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='14' width='2' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='15' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='15' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='6' y='15' width='40' height='1' fill='%23e8f4ff'/%3E%3Crect x='46' y='15' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='50' y='15' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='15' width='3' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='16' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='16' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='6' y='16' width='40' height='1' fill='%23e8f4ff'/%3E%3Crect x='46' y='16' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='50' y='16' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='16' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='17' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='17' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='17' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='17' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='17' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='18' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='18' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='18' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='18' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='18' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='19' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='19' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='19' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='19' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='19' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='20' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='20' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='20' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='20' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='20' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='21' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='21' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='21' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='21' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='21' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='22' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='22' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='22' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='22' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='22' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='23' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='23' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='23' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='23' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='23' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='24' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='24' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='24' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='24' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='24' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='25' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='25' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='25' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='25' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='25' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='26' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='26' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='26' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='26' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='26' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='27' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='27' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='27' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='27' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='27' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='28' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='28' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='28' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='28' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='28' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='29' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='29' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='29' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='29' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='29' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='30' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='30' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='30' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='30' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='30' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='31' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='31' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='31' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='31' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='31' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='32' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='32' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='32' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='32' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='32' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='33' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='33' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='33' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='33' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='33' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='34' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='34' width='45' height='1' fill='%23e8f4ff'/%3E%3Crect x='47' y='34' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='34' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='34' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='35' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='35' width='4' height='1' fill='%23cfe2f4'/%3E%3Crect x='6' y='35' width='40' height='1' fill='%23e8f4ff'/%3E%3Crect x='46' y='35' width='4' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='35' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='35' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='36' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='36' width='4' height='1' fill='%23cfe2f4'/%3E%3Crect x='6' y='36' width='40' height='1' fill='%23e8f4ff'/%3E%3Crect x='46' y='36' width='4' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='36' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='36' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='37' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='37' width='4' height='1' fill='%23cfe2f4'/%3E%3Crect x='6' y='37' width='40' height='1' fill='%23e8f4ff'/%3E%3Crect x='46' y='37' width='4' height='1' fill='%23cfe2f4'/%3E%3Crect x='50' y='37' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='37' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='38' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='38' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='38' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='38' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='38' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='0' y='39' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='39' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='39' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='39' width='6' height='1' fill='%231f3f8a'/%3E%3Crect x='52' y='39' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='1' y='40' width='3' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='40' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='40' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='40' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='40' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='40' width='8' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='2' y='41' width='2' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='41' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='41' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='41' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='41' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='41' width='8' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='3' y='42' width='1' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='42' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='42' width='37' height='1' fill='%23e8f4ff'/%3E%3Crect x='43' y='42' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='42' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='42' width='8' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='43' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='43' width='8' height='1' fill='%23cfe2f4'/%3E%3Crect x='14' y='43' width='24' height='1' fill='%23e8f4ff'/%3E%3Crect x='38' y='43' width='8' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='43' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='43' width='8' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='44' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='44' width='8' height='1' fill='%23cfe2f4'/%3E%3Crect x='14' y='44' width='24' height='1' fill='%23e8f4ff'/%3E%3Crect x='38' y='44' width='8' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='44' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='44' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='45' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='6' y='45' width='8' height='1' fill='%23cfe2f4'/%3E%3Crect x='14' y='45' width='24' height='1' fill='%23e8f4ff'/%3E%3Crect x='38' y='45' width='8' height='1' fill='%23cfe2f4'/%3E%3Crect x='46' y='45' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='45' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='46' width='10' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='46' width='21' height='1' fill='%23e8f4ff'/%3E%3Crect x='35' y='46' width='3' height='1' fill='%23cfe2f4'/%3E%3Crect x='38' y='46' width='10' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='46' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='4' y='47' width='10' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='47' width='24' height='1' fill='%23cfe2f4'/%3E%3Crect x='38' y='47' width='10' height='1' fill='%231f3f8a'/%3E%3Crect x='48' y='47' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='5' y='48' width='7' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='12' y='48' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='48' width='24' height='1' fill='%23cfe2f4'/%3E%3Crect x='38' y='48' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='40' y='48' width='12' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='6' y='49' width='6' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='12' y='49' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='49' width='24' height='1' fill='%23cfe2f4'/%3E%3Crect x='38' y='49' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='40' y='49' width='12' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='7' y='50' width='5' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='12' y='50' width='28' height='1' fill='%231f3f8a'/%3E%3Crect x='40' y='50' width='12' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='8' y='51' width='4' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='12' y='51' width='28' height='1' fill='%231f3f8a'/%3E%3Crect x='40' y='51' width='12' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='13' y='52' width='31' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='14' y='53' width='30' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='15' y='54' width='29' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3Crect x='16' y='55' width='28' height='1' fill='rgba%2831,63,138,0.25%29'/%3E%3C/svg%3E");
+}
+:root {
+  --bp-tab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='26' shape-rendering='crispEdges'%3E%3Crect x='9' y='0' width='60' height='1' fill='%231f3f8a'/%3E%3Crect x='9' y='1' width='60' height='1' fill='%231f3f8a'/%3E%3Crect x='9' y='2' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='2' width='56' height='1' fill='%23ffffff'/%3E%3Crect x='67' y='2' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='3' width='8' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='3' width='56' height='1' fill='%23ffffff'/%3E%3Crect x='67' y='3' width='8' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='4' width='8' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='4' width='56' height='1' fill='%23ffffff'/%3E%3Crect x='67' y='4' width='8' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='5' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='5' width='68' height='1' fill='%23e8f4ff'/%3E%3Crect x='73' y='5' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='6' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='6' width='68' height='1' fill='%23e8f4ff'/%3E%3Crect x='73' y='6' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='7' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='7' width='68' height='1' fill='%23e8f4ff'/%3E%3Crect x='73' y='7' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='8' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='8' width='17' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='8' width='34' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='8' width='17' height='1' fill='%23e8f4ff'/%3E%3Crect x='73' y='8' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='9' width='5' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='9' width='17' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='9' width='34' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='9' width='17' height='1' fill='%23e8f4ff'/%3E%3Crect x='73' y='9' width='5' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='10' width='5' height='1' fill='%231f3f8a'/%3E%3Crect x='5' y='10' width='17' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='10' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='10' width='30' height='1' fill='%23a9c8ea'/%3E%3Crect x='54' y='10' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='10' width='17' height='1' fill='%23e8f4ff'/%3E%3Crect x='73' y='10' width='5' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='11' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='11' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='11' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='11' width='30' height='1' fill='%23a9c8ea'/%3E%3Crect x='54' y='11' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='11' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='11' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='12' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='12' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='12' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='12' width='30' height='1' fill='%23a9c8ea'/%3E%3Crect x='54' y='12' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='12' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='12' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='13' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='13' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='13' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='13' width='30' height='1' fill='%23f7fbff'/%3E%3Crect x='54' y='13' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='13' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='13' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='14' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='14' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='14' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='14' width='30' height='1' fill='%23f7fbff'/%3E%3Crect x='54' y='14' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='14' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='14' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='15' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='15' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='15' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='24' y='15' width='30' height='1' fill='%23f7fbff'/%3E%3Crect x='54' y='15' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='15' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='15' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='16' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='16' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='16' width='34' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='16' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='16' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='17' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='17' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='22' y='17' width='34' height='1' fill='%231f3f8a'/%3E%3Crect x='56' y='17' width='20' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='17' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='18' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='18' width='74' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='18' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='19' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='19' width='74' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='19' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='20' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='20' width='74' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='20' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='21' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='21' width='74' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='21' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='22' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='22' width='74' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='22' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='23' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='23' width='74' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='23' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='24' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='24' width='74' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='24' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='0' y='25' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='25' width='74' height='1' fill='%23e8f4ff'/%3E%3Crect x='76' y='25' width='2' height='1' fill='%231f3f8a'/%3E%3C/svg%3E");
+}
+:root {
+  --bp-hook: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22' viewBox='0 0 8 11' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h2v8H3zM1 6h2v3H1zM1 9h6v2H1zM5 7h2v2H5z' fill='%231f3f8a'/%3E%3Cpath d='M3 0h1v7H3z' fill='%238fd8ff'/%3E%3C/svg%3E");
+  --bp-ports: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' viewBox='0 0 80 20' shape-rendering='crispEdges'%3E%3Crect x='30' y='0' width='6' height='5' fill='%231f3f8a'/%3E%3Crect x='31' y='0' width='4' height='4' fill='%23e8f4ff'/%3E%3Crect x='28' y='4' width='10' height='7' fill='%231f3f8a'/%3E%3Crect x='29' y='5' width='8' height='5' fill='%232252ff'/%3E%3Crect x='29' y='5' width='8' height='1' fill='%238fd8ff'/%3E%3Crect x='44' y='0' width='4' height='16' fill='%231f3f8a'/%3E%3Crect x='45' y='0' width='2' height='15' fill='%238fd8ff'/%3E%3Crect x='41' y='6' width='10' height='4' fill='%231f3f8a'/%3E%3Crect x='42' y='7' width='8' height='2' fill='%235f8fe6'/%3E%3Crect x='43' y='15' width='6' height='5' fill='%231f3f8a'/%3E%3Crect x='44' y='15' width='4' height='4' fill='%232252ff'/%3E%3Crect x='52' y='0' width='5' height='4' fill='%231f3f8a'/%3E%3Crect x='53' y='0' width='3' height='3' fill='%23e8f4ff'/%3E%3C/svg%3E");
+  --bp-ports-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30' viewBox='0 0 80 20' shape-rendering='crispEdges'%3E%3Crect x='30' y='0' width='6' height='5' fill='%231f3f8a'/%3E%3Crect x='31' y='0' width='4' height='4' fill='%23e8f4ff'/%3E%3Crect x='28' y='4' width='10' height='7' fill='%231f3f8a'/%3E%3Crect x='29' y='5' width='8' height='5' fill='%232252ff'/%3E%3Crect x='29' y='5' width='8' height='1' fill='%238fd8ff'/%3E%3Crect x='44' y='0' width='4' height='16' fill='%231f3f8a'/%3E%3Crect x='45' y='0' width='2' height='15' fill='%238fd8ff'/%3E%3Crect x='41' y='6' width='10' height='4' fill='%231f3f8a'/%3E%3Crect x='42' y='7' width='8' height='2' fill='%235f8fe6'/%3E%3Crect x='43' y='15' width='6' height='5' fill='%231f3f8a'/%3E%3Crect x='44' y='15' width='4' height='4' fill='%232252ff'/%3E%3Crect x='52' y='0' width='5' height='4' fill='%231f3f8a'/%3E%3Crect x='53' y='0' width='3' height='3' fill='%23e8f4ff'/%3E%3C/svg%3E");
+  --bp-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z' fill='%23ffffff'/%3E%3C/svg%3E");
+  --bp-bub: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='60' viewBox='0 0 20 30' shape-rendering='crispEdges'%3E%3Crect x='13' y='2' width='3' height='1' fill='%231f3f8a'/%3E%3Crect x='12' y='3' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='3' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='3' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='4' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='4' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='15' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='16' y='4' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='12' y='5' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='5' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='15' y='5' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='16' y='5' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='17' y='5' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='6' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='6' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='15' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='16' y='6' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='12' y='7' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='7' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='13' y='8' width='3' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='11' width='5' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='12' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='12' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='12' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='13' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='5' y='13' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='13' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='14' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='14' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='4' y='14' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='6' y='14' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='7' y='14' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='15' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='15' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='5' y='15' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='7' y='15' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='15' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='2' y='16' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='16' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='16' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='3' y='17' width='5' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='18' width='3' height='1' fill='%231f3f8a'/%3E%3Crect x='9' y='19' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='19' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='19' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='8' y='20' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='10' y='20' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='12' y='20' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='13' y='20' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='20' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='8' y='21' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='9' y='21' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='21' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='13' y='21' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='15' y='21' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='16' y='21' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='7' y='22' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='8' y='22' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='22' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='12' y='22' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='14' y='22' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='15' y='22' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='17' y='22' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='7' y='23' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='8' y='23' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='23' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='11' y='23' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='13' y='23' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='15' y='23' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='16' y='23' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='17' y='23' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='7' y='24' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='8' y='24' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='24' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='12' y='24' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='14' y='24' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='15' y='24' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='17' y='24' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='8' y='25' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='9' y='25' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='25' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='13' y='25' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='15' y='25' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='16' y='25' width='1' height='1' fill='%231f3f8a'/%3E%3Crect x='8' y='26' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='10' y='26' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='12' y='26' width='1' height='1' fill='rgba%28255,255,255,0.3%29'/%3E%3Crect x='13' y='26' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='26' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='9' y='27' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='27' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='27' width='2' height='1' fill='%231f3f8a'/%3E%3Crect x='11' y='28' width='3' height='1' fill='%231f3f8a'/%3E%3C/svg%3E");
+  --bp-gap: 28px;          /* 팩 사이 가로 간격 (걸이 봉이 이 간격만큼 이어짐) */
+}
+@media (max-width: 620px) {
+  :root { --bp-gap: 16px; }
+}
+
+/* ---------- 진열장 칸 ---------- */
+.g3,
+.g3.rels-grid {
+  column-gap: var(--bp-gap) !important;
+  row-gap: 0 !important;
+}
+
+/* ---------- 팩 몸통 (디스켓 모양 전부 끄기) ---------- */
+.g3 > .g-item,
+.g3 > .g-item.panel,
+.g3.rels-grid > .rel-card {
+  position: relative;
+  margin: 36px 0 44px !important;
+  padding: 0 !important;
+  border: 16px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--bp-body) 16 20 20 16 fill / 16px 20px 20px 16px / 0 4px 4px 0 round !important;
+  background: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  image-rendering: auto !important;
+  transform: none !important;
+}
+.g3 > .g-item:hover,
+.g3.rels-grid > .rel-card:hover {
+  transform: none !important;
+}
+
+/* 위: 걸이 봉 + 고리 + 걸이 탭 */
+.g3 > .g-item::before,
+.g3.rels-grid > .rel-card::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: -52px !important;
+  left: calc(-16px - var(--bp-gap) / 2) !important;
+  right: calc(-16px - var(--bp-gap) / 2) !important;
+  width: auto !important;
+  height: 38px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    var(--bp-hook) 50% 2px / 16px 22px no-repeat,
+    var(--bp-tab) 50% 100% / 78px 26px no-repeat,
+    linear-gradient(#ffffff, #ffffff) 0 2px / 100% 3px no-repeat,
+    linear-gradient(#cfe2f4, #cfe2f4) 0 2px / 100% 6px no-repeat,
+    linear-gradient(#1f3f8a, #1f3f8a) 0 0 / 100% 10px no-repeat !important;
+}
+
+/* 아래: 포트 · 튜브 */
+.g3 > .g-item::after,
+.g3.rels-grid > .rel-card::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: auto !important;
+  bottom: -54px !important;
+  left: -16px !important;
+  right: -16px !important;
+  width: auto !important;
+  height: 40px !important;
+  pointer-events: none;
+  background: var(--bp-ports) 50% 0 / 160px 40px no-repeat !important;
+}
+
+/* ---------- 창 = 그림이 액체처럼 담긴 곳 ---------- */
+.g3 > .g-item .thumb,
+.g3.rels-grid > .rel-card .thumb {
+  position: relative;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  background: #8fd8ff !important;
+  box-shadow: inset 0 0 0 2px #1f3f8a !important;
+}
+.g3 > .g-item .thumb > div,
+.g3.rels-grid > .rel-card .thumb > div {
+  inset: 2px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+/* 위쪽 공기층 + 액면 */
+.g3 > .g-item .thumb::before,
+.g3.rels-grid > .rel-card .thumb::before {
+  content: '';
+  position: absolute;
+  left: 2px; right: 2px; top: 2px;
+  height: 10px;
+  background: #e8f4ff;
+  border-bottom: 2px solid #8fd8ff;
+  box-shadow: 0 4px 0 rgba(143, 216, 255, .5);
+  z-index: 1;
+  pointer-events: none;
+}
+/* 비닐 광택 · 눈금 (마우스 올리면 기포) */
+.g3 > .g-item .thumb::after,
+.g3.rels-grid > .rel-card .thumb::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.75)) 8px 22px / 4px 48% no-repeat,
+    linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)) 16px 30px / 2px 22% no-repeat,
+    repeating-linear-gradient(#ffffff 0 2px, transparent 2px 12px) right 6px top 22px / 6px calc(100% - 30px) no-repeat,
+    repeating-linear-gradient(#ffffff 0 2px, transparent 2px 36px) right 6px top 22px / 10px calc(100% - 30px) no-repeat,
+    repeating-linear-gradient(#1f3f8a 0 2px, transparent 2px 12px) right 5px top 24px / 6px calc(100% - 30px) no-repeat,
+    repeating-linear-gradient(#1f3f8a 0 2px, transparent 2px 36px) right 5px top 24px / 10px calc(100% - 30px) no-repeat;
+}
+.g3 > .g-item:hover .thumb::after,
+.g3.rels-grid > .rel-card:hover .thumb::after {
+  background:
+    var(--bp-bub) right 22px top 22px / 40px 60px no-repeat,
+    linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.75)) 8px 22px / 4px 48% no-repeat,
+    linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)) 16px 30px / 2px 22% no-repeat,
+    repeating-linear-gradient(#ffffff 0 2px, transparent 2px 12px) right 6px top 22px / 6px calc(100% - 30px) no-repeat,
+    repeating-linear-gradient(#ffffff 0 2px, transparent 2px 36px) right 6px top 22px / 10px calc(100% - 30px) no-repeat,
+    repeating-linear-gradient(#1f3f8a 0 2px, transparent 2px 12px) right 5px top 24px / 6px calc(100% - 30px) no-repeat,
+    repeating-linear-gradient(#1f3f8a 0 2px, transparent 2px 36px) right 5px top 24px / 10px calc(100% - 30px) no-repeat;
+}
+/* 접힌 그림의 「클릭하여 표시」는 맨 위에 */
+.g3 > .g-item .thumb .cover {
+  z-index: 3 !important;
+}
+
+/* ---------- 라벨 스티커 = 제목 · 장수 · 날짜 ---------- */
+.g3 > .g-item .info,
+.g3.rels-grid > .rel-card .nm {
+  position: relative;
+  margin-top: 8px !important;
+  padding: 28px 10px 24px !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 2px #1f3f8a !important;
+}
+/* 맨 위 파란 띠 */
+.g3 > .g-item .info::before,
+.g3.rels-grid > .rel-card .nm::before,
+.g3 ~ .panel.flush > .list-item::before {
+  content: 'SHARK BLUE';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 20px;
+  padding: 0 8px 0 28px;
+  box-sizing: border-box;
+  font-family: 'Galmuri11', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-align: right;
+  color: #cfe9ff;
+  background: var(--bp-heart) 8px 50% / 14px 12px no-repeat, var(--px-frame, #2252ff);
+  box-shadow: inset 0 0 0 2px #1f3f8a;
+  pointer-events: none;
+}
+/* 맨 아래 바코드 */
+.g3 > .g-item .info::after,
+.g3.rels-grid > .rel-card .nm::after,
+.g3 ~ .panel.flush > .list-item::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  width: 48%;
+  height: 10px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg,
+    #1f3f8a 0 2px, transparent 2px 4px, #1f3f8a 4px 5px, transparent 5px 8px,
+    #1f3f8a 8px 11px, transparent 11px 13px, #1f3f8a 13px 14px, transparent 14px 17px);
+}
+.g3 > .g-item .info b,
+.g3.rels-grid > .rel-card .nm b {
+  color: var(--px-ink, #1f3f8a) !important;
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 4px !important;
+  letter-spacing: 0 !important;
+}
+.g3 > .g-item:hover .info b,
+.g3.rels-grid > .rel-card:hover .nm b {
+  color: var(--px-frame, #2252ff) !important;
+}
+.g3 > .g-item .info small,
+.g3.rels-grid > .rel-card .nm span {
+  color: var(--px-mute, #3f5f96) !important;
+}
+/* 관계도: 멤버 색 점은 바코드 오른쪽에 */
+.g3.rels-grid > .rel-card .nm .who {
+  right: 10px !important;
+  bottom: 7px !important;
+}
+
+/* ---------- 리스트 보기 = 줄마다 라벨 스티커 ---------- */
+.g3 ~ .panel.flush {
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: visible !important;
+}
+.g3 ~ .panel.flush > .list-item {
+  position: relative;
+  padding: 30px 14px 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 2px #1f3f8a, 4px 4px 0 rgba(31, 63, 138, .25) !important;
+}
+.g3 ~ .panel.flush > .list-item:hover {
+  background: #f7fbff !important;
+}
+.g3 ~ .panel.flush > .list-item:hover b {
+  color: var(--px-frame, #2252ff) !important;
+}
+.g3 ~ .panel.flush > .list-item::after {
+  width: 160px;
+  max-width: 40%;
+  left: auto;
+  right: 14px;
+}
+/* 썸네일 = 작은 팩 창 (공기층 + 광택) */
+.g3 ~ .panel.flush > .list-item .th {
+  border-radius: 0 !important;
+  background: #8fd8ff;
+}
+.g3 ~ .panel.flush > .list-item .th > * {
+  border-radius: 0 !important;
+}
+.g3 ~ .panel.flush > .list-item .th::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 2px #1f3f8a, inset 0 10px 0 #8fd8ff, inset 0 8px 0 #e8f4ff;
+  background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.75)) 6px 12px / 3px 45% no-repeat;
+}
+.g3 ~ .panel.flush > .list-item b {
+  color: var(--px-ink, #1f3f8a) !important;
+}
+.g3 ~ .panel.flush > .list-item small {
+  color: var(--px-mute, #3f5f96) !important;
+}
+
+/* ---------- 모바일: 2열 · 포트 작게 ---------- */
+@media (max-width: 620px) {
+  .g3 > .g-item,
+  .g3 > .g-item.panel,
+  .g3.rels-grid > .rel-card {
+    margin: 36px 0 38px !important;
+  }
+  .g3 > .g-item::after,
+  .g3.rels-grid > .rel-card::after {
+    bottom: -46px !important;
+    height: 30px !important;
+    background: var(--bp-ports-m) 50% 0 / 120px 30px no-repeat !important;
+  }
+  .g3 > .g-item .info,
+  .g3.rels-grid > .rel-card .nm {
+    padding: 26px 8px 22px !important;
+  }
+  .g3 > .g-item .info::before,
+  .g3.rels-grid > .rel-card .nm::before {
+    content: '';
+  }
+  .g3 ~ .panel.flush > .list-item {
+    padding: 28px 10px 22px !important;
+  }
+}
