@@ -5175,3 +5175,49 @@ body.win-max .topbar .win-ctl .wc-max { background-image: url("data:image/svg+xm
   }
 }
 
+/* =========================================================
+   파랑 도트 스킨 수정 ㉗ (12/16)
+   - 갤러리 창 카드 = 그림 칸을 세로로 길게 (3:4)
+   - 갤러리 · 관계도 카드: 마우스 올리면 살짝 위로 뜨기 다시 켜기
+   - 작업 표시줄(하단바) 조금 더 크게 (PC 36→42px · 모바일 42→48px)
+   - retro.css 맨 아래 (㉖ 블록보다 아래)에 붙이세요
+   ========================================================= */
+.g3 > .g-item .thumb {
+  aspect-ratio: 3 / 4 !important;
+}
+
+.g3 > .g-item,
+.g3 > .g-item.panel,
+.g3.rels-grid > .rel-card {
+  transition: transform .15s ease-out !important;
+}
+.g3 > .g-item:hover,
+.g3 > .g-item.panel:hover,
+.g3.rels-grid > .rel-card:hover {
+  transform: translateY(-4px) !important;
+}
+
+/* ---------- 작업 표시줄 ---------- */
+:root {
+  --taskbar-h: 42px;
+  --m-taskbar-h: 48px;
+}
+@media (min-width: 621px) {
+  .taskbar {
+    font-size: 14px !important;
+  }
+  .taskbar button,
+  .taskbar .tb-tray {
+    height: 32px !important;
+  }
+  .taskbar .tb-sep {
+    height: 30px !important;
+  }
+}
+@media (max-width: 620px) {
+  .taskbar button,
+  .taskbar .tb-tray {
+    height: 34px !important;
+  }
+}
+
