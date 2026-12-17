@@ -3967,3 +3967,43 @@ body.win-max .topbar .win-ctl .wc-max {
     height: 34px !important;
   }
 }
+
+/* =========================================================
+   파랑 도트 스킨 ㉘ (12/17)
+   - 다이어리 무드(카테고리) 아이콘 숨기기 — 이름 · 필터 · 달력 색 점은 그대로
+   - 다이어리 · 갤러리 리스트 라벨의 바코드 없애기
+   - retro.css 맨 아래에 붙이세요
+   ========================================================= */
+/* 일기 줄 맨 앞 동그라미 아이콘 */
+.dy-layout .dy-row .hd > span:first-child {
+  display: none !important;
+}
+/* 아이콘이 빠진 만큼 펼친 본문도 왼쪽으로 */
+.dy-layout .dy-row .dy-body {
+  padding-left: 2px !important;
+}
+/* 다이어리 위쪽 필터 태그의 아이콘 글자 */
+.toolrow:has(~ .dy-layout) .tag > span {
+  display: none !important;
+}
+/* 메인 DIARY 위젯 */
+.diary-mini .mood {
+  display: none !important;
+}
+/* 글쓰기 · 수정 화면의 무드 고르기 버튼 */
+.mood-pick > span:first-child {
+  display: none !important;
+}
+
+/* 바코드 없애기 (그만큼 아래 여백도 줄이기) */
+.g3 ~ .panel.flush > .list-item::after,
+.dy-layout .dy-row::after {
+  content: none !important;
+  display: none !important;
+}
+.g3 ~ .panel.flush > .list-item {
+  padding-bottom: 14px !important;
+}
+.dy-layout .dy-row {
+  padding-bottom: 12px !important;
+}
