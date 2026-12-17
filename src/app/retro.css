@@ -4007,3 +4007,53 @@ body.win-max .topbar .win-ctl .wc-max {
 .dy-layout .dy-row {
   padding-bottom: 12px !important;
 }
+
+/* =========================================================
+   파랑 도트 스킨 ㉙ (12/17)
+   - 글 본문 색 = 테마 남색 (게시판 · 갤러리 · 다이어리 · 자기소개 본문 공통)
+     원래는 회색 글씨(#2c3037)로 코드에 박혀 있어서 환경설정에서 못 바꿈
+   - 인용 · 코드 · 표 · 구분선도 파랑 계열로
+   - retro.css 맨 아래에 붙이세요
+   ========================================================= */
+.post-body,
+.prose,
+.html-body {
+  color: #1f3f8a !important;           /* 본문 글씨 */
+}
+.post-body h1, .post-body h2, .post-body h3,
+.html-body h1, .html-body h2, .html-body h3 {
+  color: #2252ff !important;           /* 본문 안 제목 */
+}
+.post-body a,
+.html-body a {
+  color: #2252ff !important;           /* 링크 */
+}
+.post-body blockquote,
+.html-body blockquote {
+  border-left: 3px solid #a9c8ea !important;
+  color: #3f5f96 !important;           /* 인용문 */
+}
+.post-body pre,
+.post-body code,
+.html-body pre,
+.html-body code {
+  background: #e3f1f8 !important;
+  color: #1f3f8a !important;
+  border-radius: 0 !important;
+}
+.post-body pre code,
+.html-body pre code {
+  background: none !important;
+}
+.post-body hr,
+.html-body hr {
+  border-top: 2px dashed #a9c8ea !important;
+}
+.post-body th, .post-body td,
+.html-body th, .html-body td {
+  border-color: #a9c8ea !important;
+}
+.post-body th,
+.html-body th {
+  background: #e3f1f8 !important;
+}
