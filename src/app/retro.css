@@ -4057,3 +4057,8 @@ body.win-max .topbar .win-ctl .wc-max {
 .html-body th {
   background: #e3f1f8 !important;
 }
+
+/* 갤러리 카테고리 버튼 간격 */
+.seg.cat-seg {
+  gap: 6px !important;
+}
