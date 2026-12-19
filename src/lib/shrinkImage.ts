@@ -2,10 +2,8 @@
 // - 긴 쪽이 maxSide(기본 2000px)보다 크면 그 크기로 줄이고, JPG(품질 0.85)로 다시 저장
 // - 투명한 부분이 있는 PNG는 투명도를 지키려고 PNG 그대로 크기만 줄임
 // - GIF(움짤) · SVG는 건드리지 않음
-// - 이미 충분히 작거나, 줄였는데 오히려 커지면 원본을 그대로 씀
+// - 작은 사진도 한 번 다시 저장 → 사진 속 위치(GPS) · 기종 · 촬영 시각 정보(EXIF)가 지워짐
 // - 브라우저가 못 여는 파일(예: 크롬의 아이폰 HEIC)도 원본을 그대로 씀
-
-const SMALL_ENOUGH = 600 * 1024; // 이보다 작고 크기도 작으면 손대지 않음
 
 export async function shrinkImage(file: File, maxSide = 2000, quality = 0.85): Promise<Blob> {
   if (!file.type.startsWith('image/')) return file;
@@ -20,7 +18,6 @@ export async function shrinkImage(file: File, maxSide = 2000, quality = 0.85): P
 
   const { width: w, height: h } = bmp;
   const scale = Math.min(1, maxSide / Math.max(w, h));
-  if (scale === 1 && file.size <= SMALL_ENOUGH) { bmp.close(); return file; }
 
   const cw = Math.max(1, Math.round(w * scale));
   const ch = Math.max(1, Math.round(h * scale));
@@ -50,6 +47,5 @@ export async function shrinkImage(file: File, maxSide = 2000, quality = 0.85): P
 
   const out: Blob | null = await new Promise(res =>
     canvas.toBlob(res, keepPng ? 'image/png' : 'image/jpeg', keepPng ? undefined : quality));
-  if (!out || out.size >= file.size) return file;
-  return out;
+  return out ?? file;
 }
