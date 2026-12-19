@@ -8,6 +8,7 @@ import { KInput, KTextarea, KSelect, KDate } from '@/components/ui/Kit';
 import { DragList } from '@/components/ui/DragList';
 import { useConfirmDelete } from '@/components/ui/Modal';
 import { putBlob, useBlobUrl } from '@/lib/blobStore';
+import { shrinkImage } from '@/lib/shrinkImage';
 import { useToast } from '@/components/ui/Toast';
 
 export interface DiaryFormValue {
@@ -45,7 +46,7 @@ export function DiaryForm({ initial, moods, onSave, onCancel }: {
   const save = async () => {
     if (!title.trim()) { toast('제목을 입력해 주세요'); return; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('날짜를 YYYY-MM-DD 형식으로 입력해 주세요'); return; }
-    const imgIds = await Promise.all(imgs.map(i => (i.file ? putBlob(i.file) : Promise.resolve(i.ref!))));
+    const imgIds = await Promise.all(imgs.map(async i => (i.file ? putBlob(await shrinkImage(i.file)) : i.ref!)));
     onSave({ title: title.trim(), date, moodId, body, imgIds, visibility });
   };
 
