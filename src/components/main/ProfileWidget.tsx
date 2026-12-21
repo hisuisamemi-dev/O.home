@@ -1,6 +1,6 @@
 'use client';
 // 자기소개 위젯 (PROFILE) — サメ帝国 추가
-// 자기소개 글 · 교환용 배너(+ 홈 주소 복사)
+// 대표 이미지 한 장 · 자기소개 글 · 교환용 배너(+ 홈 주소 복사)
 // 편집모드에서 우클릭 → 설정으로 내용을 고친다 (다른 위젯과 같은 방식)
 import React, { useEffect, useState } from 'react';
 import { WidgetConf, useMainStore } from '@/lib/mainStore';
@@ -8,10 +8,12 @@ import { useAuth } from '@/lib/auth';
 import { Modal } from '@/components/ui/Modal';
 import { KInput, KTextarea } from '@/components/ui/Kit';
 import { BlobImg, putBlob } from '@/lib/blobStore';
+import { shrinkImage } from '@/lib/shrinkImage';
 import { useToast } from '@/components/ui/Toast';
 
 interface ProfileSettings {
   title?: string;   // 제목줄 글자 (기본 PROFILE)
+  img?: string;     // 대표 이미지
   bio?: string;     // 자기소개 글 (여러 줄)
   banner?: string;  // 교환용 배너 이미지
 }
@@ -36,7 +38,7 @@ export function ProfileWidget({ conf }: { conf: WidgetConf }) {
   const [busy, setBusy] = useState(false);
   useEditEvent(conf.id, () => { setDraft({ ...s }); setOpen(true); });
 
-  const empty = !s.bio && !s.banner;
+  const empty = !s.img && !s.bio && !s.banner;
   const set = (p: Partial<ProfileSettings>) => setDraft(d => ({ ...d, ...p }));
 
   const copyHome = async () => {
@@ -49,18 +51,18 @@ export function ProfileWidget({ conf }: { conf: WidgetConf }) {
     }
   };
 
-  // 배너는 화질 그대로(움짤 포함) 올린다
-  const upload = async (f: File) => {
+  // 대표 이미지는 줄여서(위치 정보도 지움), 배너는 화질 그대로(움짤 포함) 올린다
+  const upload = async (f: File, key: 'img' | 'banner') => {
     setBusy(true);
     try {
-      const id = await putBlob(f);
-      set({ banner: id });
+      const id = await putBlob(key === 'img' ? await shrinkImage(f, 1600) : f);
+      set({ [key]: id } as Partial<ProfileSettings>);
       toast('이미지가 올라갔습니다 — SAVE를 눌러야 저장됩니다');
     } finally {
       setBusy(false);
     }
   };
-  const pick = () => document.getElementById(`pf-banner-${conf.id}`)?.click();
+  const pick = (key: 'img' | 'banner') => document.getElementById(`pf-${key}-${conf.id}`)?.click();
 
   return (
     <div className="panel widget prof-w">
@@ -70,6 +72,11 @@ export function ProfileWidget({ conf }: { conf: WidgetConf }) {
         <p className="pf-empty">{isAdmin ? '자기소개 — 편집모드에서 우클릭 → 설정' : ''}</p>
       ) : (
         <div className="pf-body">
+          {s.img && (
+            <div className="pf-img">
+              <BlobImg fileRef={s.img} alt="대표 이미지" imgStyle={{ height: 'auto', display: 'block' }} />
+            </div>
+          )}
           {s.bio && <p className="pf-bio">{s.bio}</p>}
           {s.banner && (
             <div className="pf-banner">
@@ -86,7 +93,7 @@ export function ProfileWidget({ conf }: { conf: WidgetConf }) {
       )}
 
       <Modal open={open} onClose={() => setOpen(false)} title="자기소개"
-        desc="자기소개 글 · 교환용 배너 — 비워 둔 칸은 위젯에 안 나옵니다"
+        desc="대표 이미지 · 자기소개 글 · 교환용 배너 — 비워 둔 칸은 위젯에 안 나옵니다"
         actions={<>
           <button className="btn btn-ghost" onClick={() => setOpen(false)}>CANCEL</button>
           <button className="btn btn-dark" disabled={busy} onClick={() => {
@@ -98,29 +105,31 @@ export function ProfileWidget({ conf }: { conf: WidgetConf }) {
           <KInput placeholder="제목줄 글자 (비우면 PROFILE)" value={draft.title ?? ''}
             onChange={e => set({ title: e.target.value })} />
 
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <div style={{
-              width: 140, height: 36, flexShrink: 0,
-              overflow: 'hidden', border: '1.5px dashed var(--line)', display: 'grid', placeItems: 'center',
-            }}>
-              {draft.banner && <BlobImg fileRef={draft.banner} alt="" imgStyle={{ objectFit: 'contain' }} />}
-            </div>
-            <input id={`pf-banner-${conf.id}`} type="file" accept="image/*" style={{ display: 'none' }}
-              onChange={async e => {
-                const f = e.target.files?.[0];
-                e.target.value = '';
-                if (f) await upload(f);
-              }} />
-            <div style={{ display: 'grid', gap: 6 }}>
-              <b style={{ fontSize: 12 }}>교환용 배너</b>
-              <div style={{ display: 'flex', gap: 6 }}>
-                <button className="btn btn-ghost" disabled={busy} onClick={pick}>
-                  {draft.banner ? '바꾸기' : '올리기'}
-                </button>
-                {draft.banner && <button className="btn btn-ghost" onClick={() => set({ banner: undefined })}>빼기</button>}
+          {(['img', 'banner'] as const).map(key => (
+            <div key={key} style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+              <div style={{
+                width: key === 'img' ? 72 : 140, height: key === 'img' ? 72 : 36, flexShrink: 0,
+                overflow: 'hidden', border: '1.5px dashed var(--line)', display: 'grid', placeItems: 'center',
+              }}>
+                {draft[key] && <BlobImg fileRef={draft[key]} alt="" imgStyle={{ objectFit: 'contain' }} />}
+              </div>
+              <input id={`pf-${key}-${conf.id}`} type="file" accept="image/*" style={{ display: 'none' }}
+                onChange={async e => {
+                  const f = e.target.files?.[0];
+                  e.target.value = '';
+                  if (f) await upload(f, key);
+                }} />
+              <div style={{ display: 'grid', gap: 6 }}>
+                <b style={{ fontSize: 12 }}>{key === 'img' ? '대표 이미지' : '교환용 배너'}</b>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button className="btn btn-ghost" disabled={busy} onClick={() => pick(key)}>
+                    {draft[key] ? '바꾸기' : '올리기'}
+                  </button>
+                  {draft[key] && <button className="btn btn-ghost" onClick={() => set({ [key]: undefined })}>빼기</button>}
+                </div>
               </div>
             </div>
-          </div>
+          ))}
 
           <KTextarea placeholder="자기소개 글 (여러 줄 가능)" value={draft.bio ?? ''} rows={6}
             onChange={e => set({ bio: e.target.value })} />
