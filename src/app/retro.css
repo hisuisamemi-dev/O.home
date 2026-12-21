@@ -4076,3 +4076,8 @@ body.win-max .topbar .win-ctl .wc-max {
     display: none !important;
   }
 }
+
+.boot-wait i {
+  border-color: #a9c8ea !important;     /* 고리 */
+  border-top-color: #2252ff !important; /* 도는 부분 */
+}
