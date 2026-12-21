@@ -11,7 +11,7 @@ export type WidgetType =
   | 'banner' | 'member'                 // 고정 요소 (삭제 불가)
   | 'menu' | 'memo' | 'diary' | 'latest'
   | 'dday' | 'todo' | 'upcoming' | 'freetext' | 'deco' | 'memoboard'
-  | 'apply' | 'blank';  // 'image'는 deco(장식 이미지+링크)로 일원화 (v1.9) · apply = 커미션 신청자 (v2.0)
+  | 'apply' | 'profile';  // 'image'는 deco(장식 이미지+링크)로 일원화 (v1.9) · apply = 커미션 신청자 (v2.0)
 
 export interface WidgetConf {
   id: string;
@@ -54,7 +54,7 @@ export const WIDGET_META: Record<WidgetType, { title: string; desc: string }> = 
   deco: { title: '이미지', desc: '패널 없이 이미지만' },
   memoboard: { title: 'STICKY', desc: '스티커 메모 미니보드 — 클릭 시 메모장 (4.6)' },
   apply: { title: 'COMMISSION', desc: '커미션 신청자 — 마감 빠른 순 (몇 명까지 볼지 설정)' },
-  blank: { title: '빈 창', desc: '제목만 있는 빈 창 — 위에 이미지·자유 텍스트를 겹쳐 꾸미기' },
+  profile: { title: 'PROFILE', desc: '자기소개 — 대표 이미지 · 소개글 · 교환용 배너' },
 };
 
 /** 같은 종류를 여러 개 추가할 수 있는 위젯 (v1.9 사용자 확정 — 나머지는 하나만) */
@@ -140,7 +140,7 @@ export function MainStoreProvider({ children }: { children: React.ReactNode }) {
         const removed = new Set(parsed.removedIds ?? []);
         const kept: WidgetConf[] = [];
         for (const w of parsed.widgets) {
-          if ((w.type as string) === 'image') continue;
+          if (!(w.type in WIDGET_META)) continue;   // 없어진 위젯 종류(옛 image · 빈 창 등)는 걸러냄
           if (!w.enabled && !w.fixed) { removed.add(w.id); continue; }
           kept.push(w.enabled ? w : { ...w, enabled: true });
         }
