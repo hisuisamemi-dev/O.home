@@ -1,0 +1,131 @@
+'use client';
+// 자기소개 위젯 (PROFILE) — サメ帝国 추가
+// 자기소개 글 · 교환용 배너(+ 홈 주소 복사)
+// 편집모드에서 우클릭 → 설정으로 내용을 고친다 (다른 위젯과 같은 방식)
+import React, { useEffect, useState } from 'react';
+import { WidgetConf, useMainStore } from '@/lib/mainStore';
+import { useAuth } from '@/lib/auth';
+import { Modal } from '@/components/ui/Modal';
+import { KInput, KTextarea } from '@/components/ui/Kit';
+import { BlobImg, putBlob } from '@/lib/blobStore';
+import { useToast } from '@/components/ui/Toast';
+
+interface ProfileSettings {
+  title?: string;   // 제목줄 글자 (기본 PROFILE)
+  bio?: string;     // 자기소개 글 (여러 줄)
+  banner?: string;  // 교환용 배너 이미지
+}
+
+/* 편집모드 우클릭 「설정」 → 이 위젯의 설정 창 열기 (widgets.tsx와 같은 방식) */
+function useEditEvent(id: string, onOpen: () => void) {
+  useEffect(() => {
+    const h = (e: Event) => { if ((e as CustomEvent).detail?.id === id) onOpen(); };
+    window.addEventListener('ohome-widget-edit', h);
+    return () => window.removeEventListener('ohome-widget-edit', h);
+  }, [id, onOpen]);
+}
+
+export function ProfileWidget({ conf }: { conf: WidgetConf }) {
+  const { isAdmin } = useAuth();
+  const { updateWidget } = useMainStore();
+  const toast = useToast();
+  const s = conf.settings as ProfileSettings;
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState<ProfileSettings>(s);
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEditEvent(conf.id, () => { setDraft({ ...s }); setOpen(true); });
+
+  const empty = !s.bio && !s.banner;
+  const set = (p: Partial<ProfileSettings>) => setDraft(d => ({ ...d, ...p }));
+
+  const copyHome = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.origin + '/');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      toast('복사하지 못했습니다 — 주소창의 주소를 직접 복사해 주세요');
+    }
+  };
+
+  // 배너는 화질 그대로(움짤 포함) 올린다
+  const upload = async (f: File) => {
+    setBusy(true);
+    try {
+      const id = await putBlob(f);
+      set({ banner: id });
+      toast('이미지가 올라갔습니다 — SAVE를 눌러야 저장됩니다');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const pick = () => document.getElementById(`pf-banner-${conf.id}`)?.click();
+
+  return (
+    <div className="panel widget prof-w">
+      <h4>{s.title || 'PROFILE'}</h4>
+
+      {empty ? (
+        <p className="pf-empty">{isAdmin ? '자기소개 — 편집모드에서 우클릭 → 설정' : ''}</p>
+      ) : (
+        <div className="pf-body">
+          {s.bio && <p className="pf-bio">{s.bio}</p>}
+          {s.banner && (
+            <div className="pf-banner">
+              <span className="pf-banner-h">BANNER</span>
+              <div className="pf-banner-img">
+                <BlobImg fileRef={s.banner} alt="교환용 배너" imgStyle={{ width: 'auto', height: 'auto', maxWidth: '100%', display: 'block' }} />
+              </div>
+              <button type="button" className="pf-copy" onClick={copyHome}>
+                {copied ? '복사됨!' : '홈 주소 복사'}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      <Modal open={open} onClose={() => setOpen(false)} title="자기소개"
+        desc="자기소개 글 · 교환용 배너 — 비워 둔 칸은 위젯에 안 나옵니다"
+        actions={<>
+          <button className="btn btn-ghost" onClick={() => setOpen(false)}>CANCEL</button>
+          <button className="btn btn-dark" disabled={busy} onClick={() => {
+            updateWidget(conf.id, { settings: { ...conf.settings, ...draft } }, { persist: true });
+            setOpen(false);
+          }}>SAVE</button>
+        </>}>
+        <div style={{ display: 'grid', gap: 12 }}>
+          <KInput placeholder="제목줄 글자 (비우면 PROFILE)" value={draft.title ?? ''}
+            onChange={e => set({ title: e.target.value })} />
+
+          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+            <div style={{
+              width: 140, height: 36, flexShrink: 0,
+              overflow: 'hidden', border: '1.5px dashed var(--line)', display: 'grid', placeItems: 'center',
+            }}>
+              {draft.banner && <BlobImg fileRef={draft.banner} alt="" imgStyle={{ objectFit: 'contain' }} />}
+            </div>
+            <input id={`pf-banner-${conf.id}`} type="file" accept="image/*" style={{ display: 'none' }}
+              onChange={async e => {
+                const f = e.target.files?.[0];
+                e.target.value = '';
+                if (f) await upload(f);
+              }} />
+            <div style={{ display: 'grid', gap: 6 }}>
+              <b style={{ fontSize: 12 }}>교환용 배너</b>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button className="btn btn-ghost" disabled={busy} onClick={pick}>
+                  {draft.banner ? '바꾸기' : '올리기'}
+                </button>
+                {draft.banner && <button className="btn btn-ghost" onClick={() => set({ banner: undefined })}>빼기</button>}
+              </div>
+            </div>
+          </div>
+
+          <KTextarea placeholder="자기소개 글 (여러 줄 가능)" value={draft.bio ?? ''} rows={6}
+            onChange={e => set({ bio: e.target.value })} />
+        </div>
+      </Modal>
+    </div>
+  );
+}
