@@ -1,8 +1,9 @@
 'use client';
 // 이웃 배너 모음 창 (サメ帝国 추가) — 작업 표시줄 「Links」 버튼으로 열고 닫는다
-// 가로형 배너는 한 줄에 하나씩, 아이콘형 배너는 작은 칸으로 모아서 보여준다
+// 가로형 배너는 한 줄에 하나씩, 아이콘형 배너는 그 아래 작은 칸으로 모아서 보여준다
+// 창은 작업 표시줄 Banner 버튼 바로 위에 뜬다
 // 관리자는 창 아래 「배너 관리」에서 추가 · 수정 · 순서 변경
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { Modal } from '@/components/ui/Modal';
 import { KInput } from '@/components/ui/Kit';
@@ -11,9 +12,7 @@ import { useToast } from '@/components/ui/Toast';
 import { NBanner, useNBanners, useNBannerShown, setNBannerShown } from '@/lib/nbannerStore';
 
 /* ===== 여기만 고치면 됩니다 ===== */
-const TITLE = 'LINKS';           // 창 제목줄 글자
-const WIDE_LABEL = 'BANNER';     // 가로형 배너 칸 이름
-const ICON_LABEL = 'ICON';       // 아이콘형 배너 칸 이름
+const TITLE = 'BANNER';          // 창 제목줄 글자
 const EMPTY_TEXT = '아직 걸린 배너가 없어요';
 /* ============================== */
 
@@ -41,6 +40,24 @@ export function BannerBox() {
   const [editing, setEditing] = useState(false);
   const [rows, setRows] = useState<NBanner[]>([]);
   const [busy, setBusy] = useState(false);
+  const winRef = useRef<HTMLDivElement>(null);
+  const [left, setLeft] = useState<number | undefined>(undefined);
+
+  // 작업 표시줄 Banner 버튼 바로 위로 — 화면 밖으로 나가지 않게 양끝은 8px 안쪽에서 멈춘다
+  useLayoutEffect(() => {
+    if (!shown) return;
+    const place = () => {
+      const btn = document.querySelector('.taskbar .tb-links');
+      const win = winRef.current;
+      if (!btn || !win) return;
+      const b = btn.getBoundingClientRect();
+      const max = window.innerWidth - win.offsetWidth - 8;
+      setLeft(Math.max(8, Math.min(b.left, max)));
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [shown]);
 
   if (!shown) return null;
 
@@ -68,27 +85,22 @@ export function BannerBox() {
   };
 
   return (
-    <div className="panel widget nb-win" role="dialog" aria-label="이웃 배너 모음">
+    <div ref={winRef} className="panel widget nb-win" role="dialog" aria-label="이웃 배너 모음"
+      style={left === undefined ? { visibility: 'hidden' } : { left }}>
       <h4>{TITLE}</h4>
       <button type="button" className="nb-close" aria-label="배너 창 닫기" onClick={() => setNBannerShown(false)} />
 
       <div className="nb-body">
         {items.length === 0 && <p className="nb-empty">{EMPTY_TEXT}</p>}
         {wide.length > 0 && (
-          <section className="nb-sec">
-            <span className="nb-h">{WIDE_LABEL}</span>
-            <ul className="nb-wide">
-              {wide.map(b => <li key={b.id}><BannerLink b={b} /></li>)}
-            </ul>
-          </section>
+          <ul className="nb-wide">
+            {wide.map(b => <li key={b.id}><BannerLink b={b} /></li>)}
+          </ul>
         )}
         {icons.length > 0 && (
-          <section className="nb-sec">
-            <span className="nb-h">{ICON_LABEL}</span>
-            <ul className="nb-icons">
-              {icons.map(b => <li key={b.id}><BannerLink b={b} /></li>)}
-            </ul>
-          </section>
+          <ul className="nb-icons">
+            {icons.map(b => <li key={b.id}><BannerLink b={b} /></li>)}
+          </ul>
         )}
         {isAdmin && (
           <button type="button" className="nb-btn" onClick={() => {
