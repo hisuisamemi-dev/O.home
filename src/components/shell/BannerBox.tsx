@@ -23,9 +23,21 @@ const fixHref = (v: string) => {
   return /^https?:\/\//i.test(s) ? s : `https://${s}`;
 };
 
-function BannerLink({ b }: { b: NBanner }) {
+/* 말풍선에 띄울 이름 — 이름을 안 적었으면 주소의 도메인 */
+const nameOf = (b: NBanner) => {
+  if (b.name) return b.name;
+  try { return new URL(b.href).hostname; } catch { return b.href; }
+};
+type Tip = { text: string; x: number; y: number } | null;
+
+function BannerLink({ b, onTip }: { b: NBanner; onTip: (t: Tip) => void }) {
+  const show = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    onTip({ text: nameOf(b), x: r.left + r.width / 2, y: r.top });
+  };
   return (
-    <a href={b.href} target="_blank" rel="noopener noreferrer" title={b.name || b.href}>
+    <a href={b.href} target="_blank" rel="noopener noreferrer" aria-label={nameOf(b)}
+      onMouseEnter={show} onFocus={show} onMouseLeave={() => onTip(null)} onBlur={() => onTip(null)}>
       <BlobImg fileRef={b.img} alt={b.name || '배너'}
         imgStyle={{ width: 'auto', height: 'auto', maxWidth: '100%', display: 'block' }} />
     </a>
@@ -42,9 +54,11 @@ export function BannerBox() {
   const [busy, setBusy] = useState(false);
   const winRef = useRef<HTMLDivElement>(null);
   const [left, setLeft] = useState<number | undefined>(undefined);
+  const [tip, setTip] = useState<Tip>(null);
 
   // 작업 표시줄 Banner 버튼 바로 위로 — 화면 밖으로 나가지 않게 양끝은 8px 안쪽에서 멈춘다
   useLayoutEffect(() => {
+    setTip(null);
     if (!shown) return;
     const place = () => {
       const btn = document.querySelector('.taskbar .tb-links');
@@ -90,16 +104,19 @@ export function BannerBox() {
       <h4>{TITLE}</h4>
       <button type="button" className="nb-close" aria-label="배너 창 닫기" onClick={() => setNBannerShown(false)} />
 
-      <div className="nb-body">
+      {/* 마우스를 올린 배너 위 말풍선 — 창 스크롤에 잘리지 않게 화면 기준으로 띄운다 */}
+      {tip && <div className="nb-tip" role="tooltip" style={{ left: tip.x, top: tip.y }}>{tip.text}</div>}
+
+      <div className="nb-body" onScroll={() => setTip(null)}>
         {items.length === 0 && <p className="nb-empty">{EMPTY_TEXT}</p>}
         {wide.length > 0 && (
           <ul className="nb-wide">
-            {wide.map(b => <li key={b.id}><BannerLink b={b} /></li>)}
+            {wide.map(b => <li key={b.id}><BannerLink b={b} onTip={setTip} /></li>)}
           </ul>
         )}
         {icons.length > 0 && (
           <ul className="nb-icons">
-            {icons.map(b => <li key={b.id}><BannerLink b={b} /></li>)}
+            {icons.map(b => <li key={b.id}><BannerLink b={b} onTip={setTip} /></li>)}
           </ul>
         )}
         {isAdmin && (
