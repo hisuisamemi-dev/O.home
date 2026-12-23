@@ -4433,3 +4433,44 @@ body.win-max .topbar .win-ctl .wc-max {
   padding-top: 12px;
   border-top: 2px dashed #a9c8ea;
 }
+
+/* =========================================================
+   파랑 도트 스킨 ㊳ (12/23)
+   - 배너 창: 배너에 마우스를 올리면 위에 말풍선으로 사이트 이름
+   - retro.css 맨 아래에 붙이세요
+   ========================================================= */
+.nb-tip {
+  position: fixed;
+  z-index: 200;
+  transform: translate(-50%, calc(-100% - 8px));
+  max-width: 240px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #1f3f8a;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px #1f3f8a, 3px 3px 0 rgba(31, 63, 138, .25);
+  pointer-events: none;
+}
+/* 말풍선 꼬리 (도트 계단) */
+.nb-tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 10px;
+  height: 6px;
+  margin-left: -5px;
+  background:
+    linear-gradient(#1f3f8a, #1f3f8a) 4px 4px / 2px 2px no-repeat,
+    linear-gradient(#ffffff, #ffffff) 4px 0 / 2px 4px no-repeat,
+    linear-gradient(#1f3f8a, #1f3f8a) 2px 2px / 2px 2px no-repeat,
+    linear-gradient(#1f3f8a, #1f3f8a) 6px 2px / 2px 2px no-repeat,
+    linear-gradient(#ffffff, #ffffff) 2px 0 / 6px 2px no-repeat,
+    linear-gradient(#1f3f8a, #1f3f8a) 0 0 / 2px 2px no-repeat,
+    linear-gradient(#1f3f8a, #1f3f8a) 8px 0 / 2px 2px no-repeat;
+}
