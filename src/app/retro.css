@@ -4411,3 +4411,25 @@ body.win-max .topbar .win-ctl .wc-max {
     max-height: calc(100vh - var(--m-taskbar-h, 48px) - 80px);
   }
 }
+
+/* =========================================================
+   파랑 도트 스킨 ㊲ (12/23)
+   - 배너 창: 작업 표시줄 Banner 버튼 바로 위에 뜨게 (위치는 코드가 정함)
+   - 배너 창 안 BANNER · ICON 칸 없애고 → 가로형 배너 아래에 점선 한 줄 + 아이콘형 배너
+   - retro.css 맨 아래에 붙이세요
+   ========================================================= */
+.nb-win {
+  bottom: calc(var(--taskbar-h, 42px) + 6px);
+}
+@media (max-width: 620px) {
+  .nb-win {
+    right: auto;
+    width: min(300px, calc(100vw - 16px));
+    bottom: calc(var(--m-taskbar-h, 48px) + 6px);
+  }
+}
+/* 가로형 배너와 아이콘형 배너 사이 구분선 */
+.nb-win .nb-wide + .nb-icons {
+  padding-top: 12px;
+  border-top: 2px dashed #a9c8ea;
+}
