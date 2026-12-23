@@ -5,12 +5,15 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import { backend } from '@/lib/backend';
 import { useWinState, winTaskClick, useBgmShown, setBgmShown } from '@/lib/winState';
+import { useNBanners, useNBannerShown, setNBannerShown } from '@/lib/nbannerStore';
+import { BannerBox } from '@/components/shell/BannerBox';
 
 /* ===== 여기만 고치면 됩니다 ===== */
 const START_TEXT = 'Start';              // 시작 버튼 글자
 const MENU_BAND = 'shark-empire';        // 시작 메뉴 왼쪽 세로 띠 글자
 const TASK_TEXT = 'shark-empire.exe';    // 작업 표시줄 창 버튼 글자
 const MUSIC_TEXT = 'Music';              // 음악 플레이어 켜고 끄는 버튼 글자
+const LINKS_TEXT = 'Links';              // 이웃 배너 모음 창 버튼 글자
 const CLOCK_24H = false;                 // true = 14:50 / false = 오후 2:50
 // 시작 메뉴에 넣을 링크 — 비워 두면 빈 메뉴. 예) { label: 'Twitter', href: 'https://x.com/아이디' },
 const START_LINKS: { label: string; href: string }[] = [
@@ -65,6 +68,9 @@ export function Taskbar() {
   const win = useWinState();
   const visits = useVisits();
   const bgmShown = useBgmShown();
+  const nbShown = useNBannerShown();
+  const [nbanners] = useNBanners();
+  const { isAdmin: isAdminTb } = useAuth();
   const [open, setOpen] = useState(false);
   const [now, setNow] = useState<Date | null>(null);   // 화면이 뜬 뒤에만 시계를 그림 (서버 시간과 어긋남 방지)
   const boxRef = useRef<HTMLDivElement>(null);
@@ -95,6 +101,7 @@ export function Taskbar() {
     : '';
 
   return (
+    <>
     <div className="taskbar" ref={boxRef}>
       <button type="button" className={`tb-start ${open ? 'on' : ''}`} onClick={() => setOpen(o => !o)}>
         <i aria-hidden="true" />{START_TEXT}
@@ -124,6 +131,12 @@ export function Taskbar() {
       <button type="button" className={`tb-task tb-music ${bgmShown ? 'on' : ''}`} onClick={() => setBgmShown(!bgmShown)}>
         <i aria-hidden="true" />{MUSIC_TEXT}
       </button>
+      {/* 이웃 배너 모음 버튼 — 배너가 하나도 없으면 관리자에게만 보임 */}
+      {(isAdminTb || nbanners.length > 0) && (
+        <button type="button" className={`tb-task tb-links ${nbShown ? 'on' : ''}`} onClick={() => setNBannerShown(!nbShown)}>
+          <i aria-hidden="true" />{LINKS_TEXT}
+        </button>
+      )}
 
       {/* 오른쪽 칸 = 방문자 수 + 시계 */}
       <div className="tb-tray">
@@ -136,5 +149,7 @@ export function Taskbar() {
         <span className="tb-clock">{clock}</span>
       </div>
     </div>
+    <BannerBox />
+    </>
   );
 }
