@@ -34,20 +34,22 @@ export function ProfileWidget({ conf }: { conf: WidgetConf }) {
   const s = conf.settings as ProfileSettings;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<ProfileSettings>(s);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'' | 'home' | 'banner'>('');
   const [busy, setBusy] = useState(false);
   useEditEvent(conf.id, () => { setDraft({ ...s }); setOpen(true); });
 
   const empty = !s.img && !s.bio && !s.banner;
   const set = (p: Partial<ProfileSettings>) => setDraft(d => ({ ...d, ...p }));
 
-  const copyHome = async () => {
+  // 배너 교환용 — 다른 홈의 배너 칸에 「이미지 주소」와 「링크(홈 주소)」를 넣어 가게 한다
+  const bannerUrl = s.banner && /^https?:\/\//i.test(s.banner) ? s.banner : '';
+  const copy = async (what: 'home' | 'banner') => {
     try {
-      await navigator.clipboard.writeText(window.location.origin + '/');
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
+      await navigator.clipboard.writeText(what === 'home' ? window.location.origin + '/' : bannerUrl);
+      setCopied(what);
+      setTimeout(() => setCopied(''), 1600);
     } catch {
-      toast('복사하지 못했습니다 — 주소창의 주소를 직접 복사해 주세요');
+      toast('복사하지 못했습니다 — 길게 눌러 직접 복사해 주세요');
     }
   };
 
@@ -84,9 +86,16 @@ export function ProfileWidget({ conf }: { conf: WidgetConf }) {
               <div className="pf-banner-img">
                 <BlobImg fileRef={s.banner} alt="교환용 배너" imgStyle={{ width: 'auto', height: 'auto', maxWidth: '100%', display: 'block' }} />
               </div>
-              <button type="button" className="pf-copy" onClick={copyHome}>
-                {copied ? '복사됨!' : '홈 주소 복사'}
-              </button>
+              <div className="pf-copies">
+                {bannerUrl && (
+                  <button type="button" className="pf-copy" onClick={() => copy('banner')}>
+                    {copied === 'banner' ? '복사됨!' : '배너 주소 복사'}
+                  </button>
+                )}
+                <button type="button" className="pf-copy" onClick={() => copy('home')}>
+                  {copied === 'home' ? '복사됨!' : '홈 주소 복사'}
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -130,6 +139,9 @@ export function ProfileWidget({ conf }: { conf: WidgetConf }) {
               </div>
             </div>
           ))}
+          <KInput placeholder="또는 배너 이미지 주소 직접 입력 (예: https://내홈주소/banner.png)"
+            value={draft.banner && /^https?:\/\//i.test(draft.banner) ? draft.banner : ''}
+            onChange={e => set({ banner: e.target.value.trim() || undefined })} />
 
           <KTextarea placeholder="자기소개 글 (여러 줄 가능)" value={draft.bio ?? ''} rows={6}
             onChange={e => set({ bio: e.target.value })} />
