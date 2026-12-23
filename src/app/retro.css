@@ -4474,3 +4474,18 @@ body.win-max .topbar .win-ctl .wc-max {
     linear-gradient(#1f3f8a, #1f3f8a) 0 0 / 2px 2px no-repeat,
     linear-gradient(#1f3f8a, #1f3f8a) 8px 0 / 2px 2px no-repeat;
 }
+
+/* =========================================================
+   파랑 도트 스킨 ㊴ (12/23)
+   - LINKS(바로가기) 위젯 왼쪽 아이콘 = 반짝이 → 도트 하트
+   - retro.css 맨 아래에 붙이세요
+   ========================================================= */
+.sc-w .sc-ic,
+.sc-w .sc-item:hover .sc-ic {
+  width: 14px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z' fill='%232252ff'/%3E%3C/svg%3E") center / 14px 12px no-repeat;
+}
+.sc-w .sc-item:hover .sc-ic {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z' fill='%235f8fe6'/%3E%3C/svg%3E");
+}
