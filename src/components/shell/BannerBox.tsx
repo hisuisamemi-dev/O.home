@@ -1,5 +1,5 @@
 'use client';
-// 이웃 배너 모음 창 (サメ帝国 추가) — 작업 표시줄 「Links」 버튼으로 열고 닫는다
+// 이웃 배너 모음 창 (サメ帝国 추가) — 작업 표시줄 「Banner」 버튼으로 열고 닫는다
 // 가로형 배너는 한 줄에 하나씩, 아이콘형 배너는 그 아래 작은 칸으로 모아서 보여준다
 // 창은 작업 표시줄 Banner 버튼 바로 위에 뜬다
 // 관리자는 창 아래 「배너 관리」에서 추가 · 수정 · 순서 변경
@@ -66,7 +66,7 @@ export function BannerBox() {
       if (!btn || !win) return;
       const b = btn.getBoundingClientRect();
       const max = window.innerWidth - win.offsetWidth - 8;
-      setLeft(Math.max(8, Math.min(b.left, max)));
+      setLeft(Math.max(8, Math.min(b.left + b.width / 2 - win.offsetWidth / 2, max)));
     };
     place();
     window.addEventListener('resize', place);
