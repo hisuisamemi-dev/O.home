@@ -13,7 +13,7 @@ const START_TEXT = 'Start';              // 시작 버튼 글자
 const MENU_BAND = 'shark-empire';        // 시작 메뉴 왼쪽 세로 띠 글자
 const TASK_TEXT = 'shark-empire.exe';    // 작업 표시줄 창 버튼 글자
 const MUSIC_TEXT = 'Music';              // 음악 플레이어 켜고 끄는 버튼 글자
-const LINKS_TEXT = 'Links';              // 이웃 배너 모음 창 버튼 글자
+const LINKS_TEXT = 'Banner';             // 이웃 배너 모음 창 버튼 글자
 const CLOCK_24H = false;                 // true = 14:50 / false = 오후 2:50
 // 시작 메뉴에 넣을 링크 — 비워 두면 빈 메뉴. 예) { label: 'Twitter', href: 'https://x.com/아이디' },
 const START_LINKS: { label: string; href: string }[] = [
