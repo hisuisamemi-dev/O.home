@@ -4250,3 +4250,164 @@ body.win-max .topbar .win-ctl .wc-max {
   font-size: 12px;
   color: #3f5f96;
 }
+
+/* =========================================================
+   파랑 도트 스킨 ㉟ (12/23)
+   - 이웃 배너 모음 창 (작업 표시줄 「Links」 버튼)
+     창 틀 · 제목줄은 다른 위젯과 같은 모양, 위치는 왼쪽 아래 (음악 플레이어 반대편)
+   - 가로형 배너 = 한 줄에 하나씩 가운데 정렬 · 아이콘형 배너 = 작은 칸으로 모아서
+   - retro.css 맨 아래에 붙이세요
+   ========================================================= */
+/* 작업 표시줄 Links 버튼 아이콘 (도트 배너 두 장) */
+.taskbar .tb-task.tb-links i {
+  display: block !important;
+  flex-shrink: 0;
+  width: 16px !important;
+  height: 16px !important;
+  background-image:
+    linear-gradient(#8fd8ff, #8fd8ff),
+    linear-gradient(#1f3f8a, #1f3f8a),
+    linear-gradient(#2252ff, #2252ff),
+    linear-gradient(#1f3f8a, #1f3f8a) !important;
+  background-position: 2px 10px, 1px 9px, 2px 4px, 1px 3px !important;
+  background-size: 12px 2px, 14px 4px, 12px 2px, 14px 4px !important;
+  background-repeat: no-repeat !important;
+}
+/* PC: Links 버튼도 Music처럼 글자 길이만큼 */
+@media (min-width: 621px) {
+  .taskbar .tb-links {
+    width: auto !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* 창 */
+.nb-win {
+  position: fixed !important;
+  left: 12px;
+  bottom: calc(var(--taskbar-h, 42px) + 12px);
+  width: 300px;
+  max-height: calc(100vh - var(--taskbar-h, 42px) - 90px);
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  margin: 0 !important;
+}
+.nb-win > h4 {
+  flex: none;
+}
+/* 제목줄 오른쪽 × 자리 = 진짜 닫기 버튼 */
+.nb-win .nb-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+.nb-win .nb-close:focus-visible {
+  outline: 2px dashed #ffffff;
+  outline-offset: 1px;
+}
+.nb-win .nb-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nb-win .nb-empty {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #3f5f96;
+  text-align: center;
+}
+/* 칸 = 연하늘 라벨 (파란 띠 + 내용) */
+.nb-win .nb-sec {
+  position: relative;
+  padding: 26px 10px 10px;
+  background: #e3f1f8;
+  box-shadow: inset 0 0 0 2px #1f3f8a, inset -4px -4px 0 #a9c8ea;
+}
+.nb-win .nb-h {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 18px;
+  padding: 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  background: #2252ff;
+  box-shadow: inset 0 0 0 2px #1f3f8a;
+}
+.nb-win .nb-wide,
+.nb-win .nb-icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nb-win .nb-wide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.nb-win .nb-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.nb-win .nb-wide a,
+.nb-win .nb-icons a {
+  display: block;
+  line-height: 0;
+  transition: transform .12s ease-out;
+}
+.nb-win .nb-wide a:hover,
+.nb-win .nb-icons a:hover {
+  transform: translateY(-2px);
+}
+.nb-win .nb-wide a:focus-visible,
+.nb-win .nb-icons a:focus-visible {
+  outline: 2px dashed #2252ff;
+  outline-offset: 2px;
+}
+.nb-win .nb-icons img {
+  max-width: 64px !important;
+  max-height: 64px;
+}
+.nb-win img {
+  image-rendering: auto;
+}
+/* 관리자 버튼 */
+.nb-win .nb-btn {
+  align-self: center;
+  height: 28px;
+  padding: 0 14px;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  color: #1f3f8a;
+  background: #e3f1f8;
+  box-shadow: inset 0 0 0 2px #1f3f8a, inset -3px -3px 0 #a9c8ea, inset 3px 3px 0 #ffffff;
+  cursor: pointer;
+}
+
+/* 모바일: 화면 폭에 맞춰 하단바 위로 */
+@media (max-width: 620px) {
+  .nb-win {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    bottom: calc(var(--m-taskbar-h, 48px) + 8px);
+    max-height: calc(100vh - var(--m-taskbar-h, 48px) - 80px);
+  }
+}
