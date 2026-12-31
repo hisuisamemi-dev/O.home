@@ -7,6 +7,7 @@ import { backend } from '@/lib/backend';
 import { useWinState, winTaskClick, useBgmShown, setBgmShown } from '@/lib/winState';
 import { useNBanners, useNBannerShown, setNBannerShown } from '@/lib/nbannerStore';
 import { BannerBox } from '@/components/shell/BannerBox';
+import { ClickSound } from '@/components/shell/ClickSound';
 
 /* ===== 여기만 고치면 됩니다 ===== */
 const START_TEXT = 'Start';              // 시작 버튼 글자
@@ -150,6 +151,7 @@ export function Taskbar() {
       </div>
     </div>
     <BannerBox />
+    <ClickSound />
     </>
   );
 }
